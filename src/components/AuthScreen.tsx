@@ -71,7 +71,7 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
       <div className="organic-card rounded-[32px] p-6 space-y-5">
         <div className="text-center space-y-2">
           <img
-            src="/illustrations/welcome-botanical.svg"
+            src={`${import.meta.env.BASE_URL}illustrations/welcome-botanical.svg`}
             alt="Botanical illustration"
             className="w-32 h-24 mx-auto object-contain handdrawn-img"
           />

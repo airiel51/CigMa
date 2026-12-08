@@ -168,7 +168,7 @@ export function CompanionScreen({ profile }: Props) {
         {messages.length === 0 && (
           <div className="rounded-[28px] calm-gradient p-5 text-center space-y-3 border border-[#5d7666]/15 dark:border-white/10">
             <img
-              src="/illustrations/companion-tea.svg"
+              src={`${import.meta.env.BASE_URL}illustrations/companion-tea.svg`}
               alt="Hand-drawn ceramic teacup with chamomile steam"
               className="w-36 h-24 mx-auto object-contain handdrawn-img"
             />

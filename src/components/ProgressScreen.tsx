@@ -67,7 +67,7 @@ export function ProgressScreen({ profile }: Props) {
           <p className="text-xs text-[#667a6f] dark:text-[#98aba0] mt-0.5">Every smoke-free hour is real healing</p>
         </div>
         <img
-          src="/illustrations/progress-bloom.svg"
+          src={`${import.meta.env.BASE_URL}illustrations/progress-bloom.svg`}
           alt="Hand-drawn blooming botanical sunrise"
           className="w-20 h-14 object-contain handdrawn-img shrink-0"
         />

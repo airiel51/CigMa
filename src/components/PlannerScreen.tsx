@@ -123,7 +123,7 @@ export function PlannerScreen({ profile }: Props) {
           </div>
         </div>
         <img
-          src="/illustrations/planner-sprout.svg"
+          src={`${import.meta.env.BASE_URL}illustrations/planner-sprout.svg`}
           alt="Hand-drawn open journal with botanical sprig"
           className="w-20 h-14 object-contain handdrawn-img shrink-0"
         />

@@ -119,7 +119,7 @@ export function Onboarding({ onComplete }: Props) {
           {step === 0 && (
             <div className="space-y-4">
               <img
-                src="/illustrations/welcome-botanical.svg"
+                src={`${import.meta.env.BASE_URL}illustrations/welcome-botanical.svg`}
                 alt="Hand-drawn sage botanical sprout"
                 className="w-44 h-32 mx-auto object-contain handdrawn-img"
               />

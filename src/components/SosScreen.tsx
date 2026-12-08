@@ -108,7 +108,7 @@ export function SosScreen({ profile, onClose }: Props) {
       {/* Breathing Animation */}
       <section className="rounded-[28px] lavender-gradient p-6 flex flex-col items-center text-center space-y-4 border border-[#5d7666]/15 dark:border-white/10">
         <img
-          src="/illustrations/sos-breath.svg"
+          src={`${import.meta.env.BASE_URL}illustrations/sos-breath.svg`}
           alt="Hand-drawn calm waves and lotus petal"
           className="w-40 h-24 object-contain handdrawn-img"
         />

@@ -98,7 +98,7 @@ export function HomeScreen({
           <h1 className="text-3xl font-semibold mt-0.5">{profile.name}</h1>
         </div>
         <img
-          src="/illustrations/welcome-botanical.svg"
+          src={`${import.meta.env.BASE_URL}illustrations/welcome-botanical.svg`}
           alt=""
           aria-hidden="true"
           className="w-20 h-14 object-contain handdrawn-img shrink-0"
