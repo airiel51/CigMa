@@ -21,6 +21,8 @@ export interface UserProfile {
   statsToken: string;
   onboardingComplete: boolean;
   createdAt: string;
+  goalTitle?: string;
+  goalAmountRm?: number;
 }
 
 export interface PlanPhase {
@@ -85,6 +87,14 @@ export interface DailyLog {
   updatedAt: string;
 }
 
+export interface NrtLog {
+  id?: number;
+  date: string;
+  type: 'patch' | 'gum' | 'lozenge';
+  mg: number;
+  createdAt: string;
+}
+
 class CigMaDB extends Dexie {
   profile!: Table<UserProfile, 'me'>;
   planPhases!: Table<PlanPhase, number>;
@@ -94,6 +104,7 @@ class CigMaDB extends Dexie {
   cravingLogs!: Table<CravingLog, number>;
   chatMessages!: Table<ChatMessage, number>;
   dailyLogs!: Table<DailyLog, string>;
+  nrtLogs!: Table<NrtLog, number>;
 
   constructor() {
     super('cigma_db_v1');
@@ -108,6 +119,9 @@ class CigMaDB extends Dexie {
     });
     this.version(2).stores({
       dailyLogs: 'date'
+    });
+    this.version(3).stores({
+      nrtLogs: '++id, date, createdAt'
     });
   }
 }

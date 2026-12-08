@@ -61,6 +61,36 @@ export function calculateQuitStats(profile: UserProfile, now = new Date()): Quit
   };
 }
 
+export function computeCravingHeatmap(
+  cravingLogs: { createdAt: string; trigger: string }[],
+  checkins: { createdAt: string; cravingLevel: number }[]
+): { hours: number[]; topTrigger: string | null } {
+  const hours = Array(24).fill(0) as number[];
+  const triggerCounts: Record<string, number> = {};
+
+  for (const log of cravingLogs) {
+    const h = new Date(log.createdAt).getHours();
+    if (!Number.isNaN(h)) hours[h] += 1;
+    triggerCounts[log.trigger] = (triggerCounts[log.trigger] || 0) + 1;
+  }
+  for (const c of checkins) {
+    if (c.cravingLevel >= 5) {
+      const h = new Date(c.createdAt).getHours();
+      if (!Number.isNaN(h)) hours[h] += 1;
+    }
+  }
+
+  let topTrigger: string | null = null;
+  let maxCount = 0;
+  for (const [k, v] of Object.entries(triggerCounts)) {
+    if (v > maxCount) {
+      maxCount = v;
+      topTrigger = k;
+    }
+  }
+  return { hours, topTrigger };
+}
+
 export function updateAppBadge(count: number): void {
   const nav = navigator as Navigator & {
     setAppBadge?: (n?: number) => Promise<void>;

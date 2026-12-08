@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Play, Pause, RotateCcw } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MessageSquareHeart, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { db, type TriggerType, type UserProfile } from '../db';
+import { startCalmSoundscape, stopCalmSoundscape } from '../lib/soundscape';
 import { en } from '../i18n/en';
 
 interface Props {
@@ -34,6 +35,34 @@ export function SosScreen({ profile, onClose }: Props) {
   const [trigger, setTrigger] = useState<TriggerType | 'other'>('stress');
   const [intensity, setIntensity] = useState(6);
   const [logged, setLogged] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+
+  useEffect(() => {
+    return () => stopCalmSoundscape();
+  }, []);
+
+  const toggleSound = () => {
+    if (soundOn) {
+      stopCalmSoundscape();
+      setSoundOn(false);
+    } else {
+      startCalmSoundscape();
+      setSoundOn(true);
+    }
+  };
+
+  const pingBuddy = async () => {
+    const text = 'Hey, riding a 5-minute craving wave right now. Can you distract me for a couple minutes?';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'CigMa Buddy Ping', text });
+        return;
+      } catch {
+        // fallback to sms
+      }
+    }
+    window.location.href = `sms:?&body=${encodeURIComponent(text)}`;
+  };
 
   // Breathing cycle
   useEffect(() => {
@@ -131,6 +160,17 @@ export function SosScreen({ profile, onClose }: Props) {
           >
             Box 4-4-4-4
           </button>
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? 'Mute calm rain' : 'Play calm rain'}
+            className={`px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 tap-scale ${
+              soundOn ? 'bg-[#446353] text-white' : 'bg-white/70 dark:bg-white/10'
+            }`}
+          >
+            {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+            <span>{soundOn ? 'Rain On' : 'Rain'}</span>
+          </button>
         </div>
 
         <div className="relative w-44 h-44 flex items-center justify-center">
@@ -174,10 +214,20 @@ export function SosScreen({ profile, onClose }: Props) {
         </div>
       </section>
 
-      {/* Reminder of Why */}
-      <section className="rounded-3xl calm-gradient p-5 border border-white/70 dark:border-white/10">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#5a7068] dark:text-[#9cb2a9]">Your Why</div>
-        <p className="text-base font-bold mt-1.5 leading-relaxed">&ldquo;{profile.whyQuitting}&rdquo;</p>
+      {/* Reminder of Why + Buddy Ping */}
+      <section className="rounded-3xl calm-gradient p-5 border border-white/70 dark:border-white/10 space-y-3">
+        <div>
+          <div className="text-xs font-bold uppercase tracking-wider text-[#5a7068] dark:text-[#9cb2a9]">Your Why</div>
+          <p className="text-base font-bold mt-1.5 leading-relaxed">&ldquo;{profile.whyQuitting}&rdquo;</p>
+        </div>
+        <button
+          type="button"
+          onClick={pingBuddy}
+          className="w-full rounded-full bg-white/80 dark:bg-[#141b19]/80 py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-2 tap-scale"
+        >
+          <MessageSquareHeart className="w-4 h-4 text-[#446353]" />
+          <span>Text a friend for a 2-minute distraction</span>
+        </button>
       </section>
 
       {/* Calming Bubble Pop Mini-Game */}

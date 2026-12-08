@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Award, Calendar, HeartPulse, TrendingDown } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type CravingLog, type DailyLog, type MoodCheckin, type UserProfile } from '../db';
-import { calculateQuitStats, HEALTH_TIMELINE, MILESTONES } from '../lib/stats';
+import { calculateQuitStats, computeCravingHeatmap, HEALTH_TIMELINE, MILESTONES } from '../lib/stats';
 import { decryptText } from '../lib/crypto';
 
 const EMPTY_CHECKINS: MoodCheckin[] = [];
@@ -33,6 +33,14 @@ export function ProgressScreen({ profile }: Props) {
   );
   const dailyLogs = useLiveQuery(() => db.dailyLogs.toArray(), [], EMPTY_LOGS);
   const [decryptedNotes, setDecryptedNotes] = useState<Record<number, string>>({});
+  const [editingGoal, setEditingGoal] = useState(false);
+  const [goalTitle, setGoalTitle] = useState(profile.goalTitle || 'Weekend Treat');
+  const [goalAmount, setGoalAmount] = useState(String(profile.goalAmountRm || 200));
+
+  const targetRm = Math.max(1, profile.goalAmountRm || 200);
+  const jarPct = Math.min(100, Math.round((stats.moneySaved / targetRm) * 100));
+  const heatmap = computeCravingHeatmap(cravingLogs, checkins);
+  const maxHeat = Math.max(1, ...heatmap.hours);
 
   // Build current month calendar data
   const now = new Date();
@@ -206,6 +214,81 @@ export function ProgressScreen({ profile }: Props) {
             </div>
           </section>
 
+          {/* Savings Goal Jar */}
+          <section className="organic-card rounded-[28px] p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667a6f] dark:text-[#98aba0]">
+                  Savings Goal Jar
+                </div>
+                <div className="text-sm font-semibold mt-0.5">
+                  {profile.goalTitle || 'Weekend Treat'} · {profile.currency}
+                  {stats.moneySaved.toFixed(0)} / {profile.currency}
+                  {targetRm}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingGoal((v) => !v)}
+                className="text-xs font-semibold text-[#446353] dark:text-[#9fc5b5] px-2 py-1"
+              >
+                {editingGoal ? 'Done' : 'Edit'}
+              </button>
+            </div>
+            <div className="flex items-center gap-4">
+              <svg viewBox="0 0 64 80" className="w-14 h-18 shrink-0" aria-label={`Savings jar ${jarPct}% full`}>
+                <rect x="18" y="6" width="28" height="8" rx="3" fill="none" stroke="#446353" strokeWidth="2.5" />
+                <clipPath id="jarClip">
+                  <rect x="12" y="16" width="40" height="58" rx="12" />
+                </clipPath>
+                <rect
+                  x="12"
+                  y={16 + 58 * (1 - jarPct / 100)}
+                  width="40"
+                  height={58 * (jarPct / 100)}
+                  fill="#6b9080"
+                  fillOpacity="0.45"
+                  clipPath="url(#jarClip)"
+                />
+                <rect x="12" y="16" width="40" height="58" rx="12" fill="none" stroke="#446353" strokeWidth="2.5" />
+              </svg>
+              <div className="flex-1 text-xs text-[#5d7366] dark:text-[#a6b8ae]">
+                <strong>{jarPct}%</strong> funded from cigarettes avoided.
+              </div>
+            </div>
+            {editingGoal && (
+              <div className="flex gap-2 pt-1">
+                <input
+                  type="text"
+                  value={goalTitle}
+                  onChange={(e) => setGoalTitle(e.target.value)}
+                  placeholder="Reward name"
+                  className="flex-1 rounded-xl bg-[#f3ede2] dark:bg-[#141b16] px-3 py-2 text-xs outline-none"
+                />
+                <input
+                  type="number"
+                  value={goalAmount}
+                  onChange={(e) => setGoalAmount(e.target.value)}
+                  placeholder="RM"
+                  className="w-20 rounded-xl bg-[#f3ede2] dark:bg-[#141b16] px-3 py-2 text-xs outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await db.profile.update('me', {
+                      goalTitle: goalTitle.trim() || 'Weekend Treat',
+                      goalAmountRm: Math.max(1, Number(goalAmount) || 200)
+                    });
+                    setEditingGoal(false);
+                  }}
+                  className="rounded-xl bg-[#446353] text-white px-3 py-2 text-xs font-semibold"
+                >
+                  Save
+                </button>
+              </div>
+            )}
+          </section>
+
           <section className="space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#667a6f] dark:text-[#98aba0] flex items-center gap-1.5">
               <Award className="w-4 h-4" />
@@ -284,6 +367,38 @@ export function ProgressScreen({ profile }: Props) {
             )}
             <div className="text-xs text-[#5d7366] dark:text-[#a6b8ae]">
               SOS waves navigated smoke-free: <strong>{passedCount}</strong> of {cravingLogs.length}
+            </div>
+          </section>
+
+          {/* 24-Hour Craving Heatmap */}
+          <section className="organic-card rounded-[28px] p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667a6f] dark:text-[#98aba0]">
+                Craving Time Heatmap
+              </span>
+              {heatmap.topTrigger && (
+                <span className="text-xs font-semibold text-[#cf8163] capitalize">
+                  Top: {heatmap.topTrigger.replace('_', ' ')}
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-12 gap-1 items-end h-14 pt-2">
+              {heatmap.hours.filter((_, i) => i % 2 === 0).map((val, idx) => {
+                const count = val + heatmap.hours[idx * 2 + 1];
+                const hPct = Math.max(12, Math.round((count / (maxHeat * 2)) * 100));
+                return (
+                  <div key={idx} className="flex flex-col items-center gap-1 h-full justify-end">
+                    <div
+                      className="w-full rounded-t-md transition-all"
+                      style={{
+                        height: `${hPct}%`,
+                        backgroundColor: count > 0 ? '#cf8163' : 'rgba(107,144,128,0.2)'
+                      }}
+                    />
+                    <span className="text-[8px] opacity-60">{idx * 2}h</span>
+                  </div>
+                );
+              })}
             </div>
           </section>
 

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Flame, Plus, Trash2 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, type PlannerTask, type UserProfile } from '../db';
+import { db, type NrtLog, type PlannerTask, type UserProfile } from '../db';
 import { generateDailyTasks, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
 import { updateAppBadge } from '../lib/stats';
+
+const EMPTY_NRT: NrtLog[] = [];
 
 interface Props {
   profile: UserProfile;
@@ -18,6 +20,7 @@ export function PlannerScreen({ profile }: Props) {
   const tasks = useLiveQuery(() => db.tasks.where('date').equals(today).sortBy('order'), [today]) ?? [];
   const phases = useLiveQuery(() => db.planPhases.toArray(), []) ?? [];
   const allTasks = useLiveQuery(() => db.tasks.toArray(), []) ?? [];
+  const todayNrt = useLiveQuery(() => db.nrtLogs.where('date').equals(today).toArray(), [today], EMPTY_NRT);
 
   useEffect(() => {
     db.tasks
@@ -209,6 +212,38 @@ export function PlannerScreen({ profile }: Props) {
           <Plus className="w-5 h-5" />
         </button>
       </div>
+
+      {/* NRT Patch / Gum Gentle Tracker */}
+      <section className="organic-card rounded-3xl p-4 space-y-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#5a7068] dark:text-[#9cb2a9]">
+            NRT Support (Optional)
+          </span>
+          <span className="text-xs font-semibold text-[#446353] dark:text-[#9fc5b5]">
+            {todayNrt.length} logged today
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {(
+            [
+              ['patch', 'Patch 14mg', 14],
+              ['gum', 'Gum 2mg', 2],
+              ['lozenge', 'Lozenge 2mg', 2]
+            ] as const
+          ).map(([type, label, mg]) => (
+            <button
+              key={type}
+              type="button"
+              onClick={() =>
+                db.nrtLogs.add({ date: today, type, mg, createdAt: new Date().toISOString() })
+              }
+              className="rounded-2xl bg-[#f3ede2] dark:bg-[#141b16] py-2.5 px-2 text-[11px] font-semibold tap-scale"
+            >
+              + {label}
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* Editable Quit Plan Phases */}
       <section className="pt-2">
