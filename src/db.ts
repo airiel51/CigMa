@@ -1,4 +1,4 @@
-import Dexie, { type Table } from 'dexie';
+﻿import Dexie, { type Table } from 'dexie';
 
 export type TriggerType = 'stress' | 'coffee' | 'after_meals' | 'social' | 'boredom' | 'alcohol';
 export type QuitApproach = 'cold_turkey' | 'gradual' | 'undecided';
@@ -78,7 +78,7 @@ export interface ChatMessage {
   createdAt: string;
 }
 
-class CigmaDB extends Dexie {
+class CigMaDB extends Dexie {
   profile!: Table<UserProfile, 'me'>;
   planPhases!: Table<PlanPhase, number>;
   tasks!: Table<PlannerTask, number>;
@@ -101,7 +101,7 @@ class CigmaDB extends Dexie {
   }
 }
 
-export const db = new CigmaDB();
+export const db = new CigMaDB();
 
 export async function requestPersistentStorage(): Promise<boolean> {
   if (typeof navigator !== 'undefined' && navigator.storage && navigator.storage.persist) {
@@ -137,7 +137,7 @@ export async function importAllData(json: string): Promise<void> {
   if (json.length > 2_000_000) throw new Error('Backup file too large');
   const data = JSON.parse(json);
   if (!data || typeof data !== 'object' || data.version !== 1) {
-    throw new Error('Invalid Cigma backup format');
+    throw new Error('Invalid CigMa backup format');
   }
   const tables = ['profile', 'planPhases', 'tasks', 'tipsState', 'checkins', 'cravingLogs', 'chatMessages'] as const;
   for (const key of tables) {

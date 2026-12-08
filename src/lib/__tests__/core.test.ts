@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { TIPS_LIBRARY, pickNextTip } from '../tipEngine';
 import { generateDailyTasks, generateQuitPlan } from '../planGenerator';
 import { calculateQuitStats } from '../stats';
 import type { UserProfile } from '../../db';
 
-describe('Cigma core logic', () => {
+describe('CigMa core logic', () => {
   it('loads 200+ tips and rotates without repeats until exhausted', () => {
     expect(TIPS_LIBRARY.length).toBeGreaterThanOrEqual(200);
     const sample = TIPS_LIBRARY.slice(0, 5);

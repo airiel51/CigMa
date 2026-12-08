@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+﻿import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -20,8 +20,8 @@ export default defineConfig({
         'illustrations/*.svg'
       ],
       manifest: {
-        name: 'Cigma — Calm Quit-Smoking Companion',
-        short_name: 'Cigma',
+        name: 'CigMa — Calm Quit-Smoking Companion',
+        short_name: 'CigMa',
         description: 'A gentle, non-judgmental quit-smoking companion with a calm therapist, daily planner, and progress tracker.',
         theme_color: '#6b9080',
         background_color: '#f6f4ef',

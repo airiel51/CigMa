@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Bell, Check, ChevronLeft, ChevronRight, Share, PlusSquare, Sparkles } from 'lucide-react';
 import { db, generateSecureToken, requestPersistentStorage, type QuitApproach, type TriggerType, type UserProfile } from '../db';
 import { generateDailyTasks, generateQuitPlan } from '../lib/planGenerator';
@@ -123,7 +123,7 @@ export function Onboarding({ onComplete }: Props) {
                 alt="Hand-drawn sage botanical sprout"
                 className="w-44 h-32 mx-auto object-contain handdrawn-img"
               />
-              <h1 className="text-3xl font-semibold text-center">Welcome to Cigma</h1>
+              <h1 className="text-3xl font-semibold text-center">Welcome to CigMa</h1>
               <p className="text-sm text-[#4a5d56] dark:text-[#b7c7c0] leading-relaxed">
                 {en.tagline} Calm support built around your daily routine.
               </p>
@@ -258,7 +258,7 @@ export function Onboarding({ onComplete }: Props) {
                 <div className="rounded-2xl lavender-gradient p-4 space-y-2">
                   <div className="text-sm font-bold">Install on iPhone Home Screen</div>
                   <p className="text-xs text-[#4a5d56] dark:text-[#c7d4ce] leading-relaxed">
-                    Installing Cigma gives you full-screen calm, offline access, and enables iOS push notifications.
+                    Installing CigMa gives you full-screen calm, offline access, and enables iOS push notifications.
                   </p>
                   <div className="flex items-center gap-2 text-xs font-semibold pt-1">
                     <Share className="w-4 h-4 text-[#5f8d8b]" />

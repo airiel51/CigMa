@@ -1,5 +1,5 @@
-// Cigma iOS Home Screen Widget for Scriptable (https://scriptable.app)
-// 1. Copy your personal Stats URL from Cigma -> Profile -> Scriptable Widget Stats URL.
+﻿// CigMa iOS Home Screen Widget for Scriptable (https://scriptable.app)
+// 1. Copy your personal Stats URL from CigMa -> Profile -> Scriptable Widget Stats URL.
 // 2. Paste it into STATS_URL below, save in Scriptable, and add a Small/Medium Scriptable widget to your iPhone Home Screen.
 
 const STATS_URL = "https://your-cigma-domain.vercel.app/api/stats/YOUR_TOKEN";

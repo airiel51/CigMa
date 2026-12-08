@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Bell, Cloud, Copy, Download, LogOut, Moon, Share, PlusSquare, Sun, Trash2, Upload } from 'lucide-react';
 import { db, deleteAllData, exportAllData, importAllData, requestPersistentStorage, type UserProfile } from '../db';
 import { calculateQuitStats } from '../lib/stats';
@@ -242,7 +242,7 @@ export function ProfileScreen({ profile, onOpenAuth }: Props) {
         <button
           type="button"
           onClick={() => {
-            if (window.confirm('Delete all Cigma data on this device? This cannot be undone.')) {
+            if (window.confirm('Delete all CigMa data on this device? This cannot be undone.')) {
               deleteAllData();
             }
           }}

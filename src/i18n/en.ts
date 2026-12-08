@@ -1,5 +1,5 @@
-export const en = {
-  appName: 'Cigma',
+﻿export const en = {
+  appName: 'CigMa',
   tagline: 'Take a deep breath. One gentle step at a time.',
   tabs: {
     home: 'Home',
@@ -22,7 +22,7 @@ export const en = {
     alcohol: 'With a drink'
   },
   disclaimer:
-    'Cigma is a supportive wellness companion, not a medical professional. For nicotine replacement therapy (NRT) or prescription support, please talk with a doctor or pharmacist.',
+    'CigMa is a supportive wellness companion, not a medical professional. For nicotine replacement therapy (NRT) or prescription support, please talk with a doctor or pharmacist.',
   crisisBanner:
     'If you are feeling overwhelmed or thinking about harming yourself, please reach out for free, confidential support right now: Call or text 988 (US/Canada), 111/116 123 (UK), or visit findahelpline.com for your local helpline.'
 } as const;

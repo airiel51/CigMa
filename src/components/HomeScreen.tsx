@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Bookmark, ChevronDown, ChevronRight, Heart, Share2, Wind } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type MoodCheckin, type PlannerTask, type UserProfile } from '../db';
@@ -59,10 +59,10 @@ export function HomeScreen({
   const tod = getTimeOfDay(now);
 
   const shareTip = async () => {
-    const text = `Cigma Tip: ${currentTip.title} — ${currentTip.body}`;
+    const text = `CigMa Tip: ${currentTip.title} — ${currentTip.body}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Cigma Tip', text });
+        await navigator.share({ title: 'CigMa Tip', text });
       } catch {
         // user cancelled
       }

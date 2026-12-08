@@ -1,8 +1,8 @@
-# Cigma
+﻿# CigMa
 
 Quitting smoking is hard enough. The app you use to do it shouldn't make you feel worse.
 
-Cigma is a quit-smoking companion built for your phone. It's calm on purpose: no guilt, no scary statistics, no shame when you slip. Just a plan for the day, someone to talk to, and a button for the moments you need it most.
+CigMa is a quit-smoking companion built for your phone. It's calm on purpose: no guilt, no scary statistics, no shame when you slip. Just a plan for the day, someone to talk to, and a button for the moments you need it most.
 
 **Live App (GitHub Pages):** https://airiel51.github.io/CigMa/
 
@@ -21,7 +21,7 @@ Most quit-smoking apps feel clinical or guilt-driven. I wanted one that feels mo
 
 ## Install on your phone
 
-Cigma is a PWA, so there's no app store involved.
+CigMa is a PWA, so there's no app store involved.
 
 1. Open [https://airiel51.github.io/CigMa/](https://airiel51.github.io/CigMa/) in Safari on your iPhone.
 2. Tap Share, then **Add to Home Screen**.
@@ -39,4 +39,4 @@ Core planner, SOS mode, 210-tip rotation, progress tracker, and Supabase auth/sy
 
 ## A note
 
-Cigma is a support tool, not medical advice. If you're thinking about nicotine replacement or medication, talk to a doctor or pharmacist.
+CigMa is a support tool, not medical advice. If you're thinking about nicotine replacement or medication, talk to a doctor or pharmacist.

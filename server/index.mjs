@@ -1,4 +1,4 @@
-import http from 'node:http';
+﻿import http from 'node:http';
 import crypto from 'node:crypto';
 import webpush from 'web-push';
 
@@ -151,7 +151,7 @@ const server = http.createServer(async (req, res) => {
       if (!timingSafeBearerMatch(req.headers.authorization, PUSH_ADMIN_SECRET)) {
         return sendJson(req, res, 401, { error: 'Unauthorized' });
       }
-      const { title = 'Cigma Morning Breath', body = 'A fresh tip is waiting for you. Keep going gently.' } = await readJson(req);
+      const { title = 'CigMa Morning Breath', body = 'A fresh tip is waiting for you. Keep going gently.' } = await readJson(req);
       if (!VAPID_PUBLIC || !VAPID_PRIVATE) {
         return sendJson(req, res, 400, { error: 'VAPID keys not configured' });
       }
@@ -201,7 +201,7 @@ const server = http.createServer(async (req, res) => {
             {
               role: 'system',
               content:
-                'You are Cigma, a calm, warm, non-judgmental quit-smoking companion using motivational interviewing and CBT. Never shame or use fear. Keep replies concise (2-4 sentences). You are not a medical professional; advise consulting a doctor for NRT or medication.'
+                'You are CigMa, a calm, warm, non-judgmental quit-smoking companion using motivational interviewing and CBT. Never shame or use fear. Keep replies concise (2-4 sentences). You are not a medical professional; advise consulting a doctor for NRT or medication.'
             },
             {
               role: 'user',
@@ -226,5 +226,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Cigma API running on http://localhost:${PORT}`);
+  console.log(`CigMa API running on http://localhost:${PORT}`);
 });
