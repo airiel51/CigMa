@@ -13,9 +13,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: [
         'icons/cigma-logo.svg',
-        'icons/apple-touch-icon.svg',
-        'icons/icon-192.svg',
-        'icons/icon-512.svg',
+        'icons/apple-touch-icon.png',
+        'icons/icon-192.png',
+        'icons/icon-512.png',
         'icons/sos-icon.svg',
         'icons/planner-icon.svg',
         'illustrations/*.svg'
@@ -28,11 +28,11 @@ export default defineConfig({
         background_color: '#f6f4ef',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         icons: [
-          { src: '/icons/icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-          { src: '/icons/icon-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
         ],
         shortcuts: [
           { name: 'SOS Craving Mode', short_name: 'SOS', url: '/sos.html', icons: [{ src: '/icons/sos-icon.svg', sizes: '192x192', type: 'image/svg+xml' }] },
