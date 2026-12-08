@@ -1,13 +1,15 @@
 ﻿import { useEffect, useState } from 'react';
 import { Bookmark, Check, ChevronDown, ChevronRight, Clock, Heart, Minus, Plus, Share2, Wind } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, type DailyLog, type MoodCheckin, type PlannerTask, type UserProfile } from '../db';
+import { db, type DailyLog, type MoodCheckin, type PlanPhase, type PlannerTask, type UserProfile } from '../db';
 import { calculateQuitStats } from '../lib/stats';
+import { getTodayPhase, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
 import { getTimeOfDay, type Tip } from '../lib/tipEngine';
 import { encryptText } from '../lib/crypto';
 import { en } from '../i18n/en';
 
 const EMPTY_TASKS: PlannerTask[] = [];
+const EMPTY_PHASES: PlanPhase[] = [];
 
 interface Props {
   profile: UserProfile;
@@ -47,16 +49,29 @@ export function HomeScreen({
   const [checkedIn, setCheckedIn] = useState(false);
   const [smokedPickerOpen, setSmokedPickerOpen] = useState(false);
   const [smokedCount, setSmokedCount] = useState(1);
+  const [delaySec, setDelaySec] = useState(0);
 
   const today = new Date().toISOString().slice(0, 10);
   const tasks = useLiveQuery(() => db.tasks.where('date').equals(today).toArray(), [today], EMPTY_TASKS);
+  const phases = useLiveQuery(() => db.planPhases.toArray(), [], EMPTY_PHASES);
   const todayLog = useLiveQuery(() => db.dailyLogs.get(today), [today]);
   const completedCount = tasks.filter((t) => t.completed).length;
 
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
+    const id = setInterval(() => {
+      setNow(new Date());
+      setDelaySec((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
     return () => clearInterval(id);
   }, []);
+
+  const todayPhase = getTodayPhase(phases, today);
+  const dailyLimit = todayPhase?.dailyCigaretteLimit ?? 0;
+  const usedToday = todayLog?.count ?? 0;
+  const remainingQuota = Math.max(0, dailyLimit - usedToday);
+  const overLimit = usedToday > dailyLimit;
+  const primaryTrigger = profile.triggers[0] ?? 'stress';
+  const delayTip = TRIGGER_SUGGESTIONS[primaryTrigger].title;
 
   const stats = calculateQuitStats(profile, now);
   const tod = getTimeOfDay(now);
@@ -170,18 +185,61 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* Daily Smoke Check-In with Praise / Motivation */}
+      {/* Daily Strict Allowance + Smoke Check-In */}
       <section className="organic-card rounded-[28px] p-5 space-y-3.5">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b8275] dark:text-[#9cb2a6]">
-            Today&rsquo;s Record
-          </span>
-          {todayLog && (
-            <span className="text-xs font-semibold text-[#446353] dark:text-[#9fc5b5]">
-              {todayLog.smoked ? `${todayLog.count} logged` : 'Smoke-free'}
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b8275] dark:text-[#9cb2a6]">
+              {todayPhase ? todayPhase.title : 'Today’s Strict Plan'}
             </span>
-          )}
+            <div className="text-sm font-semibold mt-0.5">
+              {dailyLimit === 0
+                ? 'Strict cap: 0 cigarettes today'
+                : overLimit
+                  ? `Over daily cap (${usedToday}/${dailyLimit})`
+                  : `${remainingQuota} of ${dailyLimit} allowance left today`}
+            </div>
+          </div>
+          {/* Animated allowance ring */}
+          <svg width="46" height="46" className="-rotate-90 shrink-0" aria-label="Daily allowance ring">
+            <circle cx="23" cy="23" r="18" stroke="currentColor" strokeWidth="4" fill="none" className="text-black/10 dark:text-white/10" />
+            <circle
+              cx="23"
+              cy="23"
+              r="18"
+              stroke={overLimit ? '#cf8163' : '#446353'}
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+              strokeDasharray={2 * Math.PI * 18}
+              strokeDashoffset={
+                2 * Math.PI * 18 * (1 - Math.min(1, dailyLimit > 0 ? usedToday / dailyLimit : usedToday > 0 ? 1 : 0))
+              }
+              className="transition-all duration-500"
+            />
+          </svg>
         </div>
+
+        {/* 10-Minute Delay Rule Banner */}
+        {delaySec > 0 ? (
+          <div className="rounded-2xl lavender-gradient p-3.5 text-xs space-y-1">
+            <div className="flex items-center justify-between font-bold">
+              <span>10-Minute Delay Active</span>
+              <span className="tabular-nums">
+                {String(Math.floor(delaySec / 60)).padStart(2, '0')}:{String(delaySec % 60).padStart(2, '0')}
+              </span>
+            </div>
+            <p className="text-[#4a5d56] dark:text-[#b7c7be]">Do this now: {delayTip}</p>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setDelaySec(600)}
+            className="w-full rounded-2xl border border-[#446353]/25 py-2.5 px-3 text-xs font-semibold text-[#446353] dark:text-[#9fc5b5] tap-scale"
+          >
+            Start mandatory 10-minute delay before smoking
+          </button>
+        )}
 
         <div className="grid grid-cols-2 gap-2.5">
           <button
@@ -245,12 +303,17 @@ export function HomeScreen({
 
         {todayLog && !todayLog.smoked && (
           <p className="text-xs text-[#3b5a49] dark:text-[#a8d1bb] bg-[#e5eee6] dark:bg-[#1e2f25] rounded-2xl px-4 py-3 leading-relaxed">
-            Well done, {profile.name}. Another clean day locked in. Your lungs, heart, and wallet all gained from today.
+            Well done, {profile.name}. Zero cigarettes today—right on target.
           </p>
         )}
-        {todayLog && todayLog.smoked && (
+        {todayLog && todayLog.smoked && !overLimit && (
+          <p className="text-xs text-[#3b5a49] dark:text-[#a8d1bb] bg-[#e5eee6] dark:bg-[#1e2f25] rounded-2xl px-4 py-3 leading-relaxed">
+            You stayed within today’s strict taper cap ({todayLog.count}/{dailyLimit}). Keep delaying each urge until midnight.
+          </p>
+        )}
+        {todayLog && todayLog.smoked && overLimit && (
           <p className="text-xs text-[#6e4736] dark:text-[#e8c3b2] bg-[#f4e5dd] dark:bg-[#2d211c] rounded-2xl px-4 py-3 leading-relaxed">
-            You logged {todayLog.count} today. Thanks for being honest with yourself. Reset now and let the next hour be smoke-free—progress still counts.
+            You went over today’s cap ({todayLog.count} vs max {dailyLimit}). Reset right now, start the 10-minute delay timer, and finish the rest of today clean.
           </p>
         )}
       </section>

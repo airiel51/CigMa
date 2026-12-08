@@ -13,7 +13,7 @@ export function PlannerScreen({ profile }: Props) {
   const today = new Date().toISOString().slice(0, 10);
   const [newTitle, setNewTitle] = useState('');
   const [newTime, setNewTime] = useState('14:00');
-  const [showPlan, setShowPlan] = useState(false);
+  const [showPlan, setShowPlan] = useState(true);
 
   const tasks = useLiveQuery(() => db.tasks.where('date').equals(today).sortBy('order'), [today]) ?? [];
   const phases = useLiveQuery(() => db.planPhases.toArray(), []) ?? [];
@@ -222,22 +222,42 @@ export function PlannerScreen({ profile }: Props) {
         </button>
         {showPlan && (
           <div className="mt-3 space-y-2.5">
-            {phases.map((p) => (
-              <div key={p.id} className="rounded-2xl bg-white dark:bg-[#1c2623] p-4 border border-black/5 dark:border-white/10 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-sm">{p.title}</span>
-                  <span className="text-[11px] font-semibold text-[#5a7068] dark:text-[#9cb2a9]">
-                    {p.startDate} → {p.endDate}
-                  </span>
+            {phases.map((p) => {
+              const isCurrent = today >= p.startDate && today <= p.endDate;
+              return (
+                <div
+                  key={p.id}
+                  className={`rounded-3xl p-4 border space-y-2 ${
+                    isCurrent
+                      ? 'bg-[#e5eee6] dark:bg-[#1f3026] border-[#446353]/40'
+                      : 'organic-card'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm">{p.title}</span>
+                      {isCurrent && (
+                        <span className="rounded-full bg-[#446353] text-[#fdfaf4] px-2 py-0.5 text-[10px] font-semibold">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[11px] font-semibold text-[#5a7068] dark:text-[#9cb2a9]">
+                      {p.dailyCigaretteLimit === 0 ? '0 / day' : `Max ${p.dailyCigaretteLimit} / day`}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[#667a6f] dark:text-[#98aba0]">
+                    {p.startDate} to {p.endDate}
+                  </div>
+                  <textarea
+                    rows={2}
+                    defaultValue={p.focus}
+                    onBlur={(e) => p.id != null && db.planPhases.update(p.id, { focus: e.target.value })}
+                    className="w-full rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] p-2.5 text-xs leading-relaxed outline-none"
+                  />
                 </div>
-                <textarea
-                  rows={2}
-                  defaultValue={p.focus}
-                  onBlur={(e) => p.id != null && db.planPhases.update(p.id, { focus: e.target.value })}
-                  className="w-full rounded-xl bg-[#f6f4ef] dark:bg-[#141b19] p-2.5 text-xs leading-relaxed outline-none"
-                />
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

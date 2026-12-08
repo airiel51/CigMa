@@ -6,47 +6,79 @@ function addDays(base: Date, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function generateQuitPlan(quitDateIso: string, approach: QuitApproach, cigsPerDay: number): PlanPhase[] {
-  const quit = new Date(quitDateIso);
-  const isGradual = approach === 'gradual';
+/**
+ * Generates a strict weekly halving taper plan from today until quitDateIso.
+ * Week 1 = floor(baseline / 2), Week 2 = floor(week1 / 2), and so on until 0 on Quit Day.
+ */
+export function generateQuitPlan(
+  quitDateIso: string,
+  approach: QuitApproach,
+  cigsPerDay: number,
+  startDate = new Date()
+): PlanPhase[] {
+  const start = new Date(startDate.toISOString().slice(0, 10) + 'T00:00:00');
+  const quit = new Date(quitDateIso.slice(0, 10) + 'T00:00:00');
+  const totalDays = Math.max(0, Math.round((quit.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
+  const phases: PlanPhase[] = [];
 
-  return [
-    {
-      stage: 'prepare',
-      title: 'Prepare',
-      startDate: addDays(quit, -7),
-      endDate: addDays(quit, -1),
-      dailyCigaretteLimit: isGradual ? Math.max(2, Math.round(cigsPerDay * 0.6)) : null,
-      focus: isGradual
-        ? 'Gently delay your first cigarette by 30 minutes and practice one replacement habit.'
-        : 'Clear ashtrays, stock calming tea or mints, and tell one supportive person.',
-      notes: ''
-    },
+  if (approach !== 'cold_turkey' && totalDays >= 2) {
+    const weeks = Math.max(1, Math.ceil(totalDays / 7));
+    let limit = Math.max(1, Math.floor(cigsPerDay / 2));
+
+    for (let w = 0; w < weeks; w++) {
+      const startOffset = w * 7;
+      const endOffset = Math.min(totalDays - 1, startOffset + 6);
+      if (startOffset > endOffset) break;
+
+      const focus =
+        w === 0
+          ? `Cut straight to half (${limit}/day max). Delay every cigarette by 10 minutes first.`
+          : limit <= 1
+            ? 'Final taper week: maximum 1 per day. Clear ashtrays and lighters before Quit Day.'
+            : `Cut in half again (${limit}/day max). Replace your top trigger with water or a 5-minute walk.`;
+
+      phases.push({
+        stage: 'prepare',
+        title: `Week ${w + 1} · Max ${limit}/day`,
+        startDate: addDays(start, startOffset),
+        endDate: addDays(start, endOffset),
+        dailyCigaretteLimit: limit,
+        focus,
+        notes: ''
+      });
+
+      limit = limit <= 1 ? 0 : Math.max(1, Math.floor(limit / 2));
+      if (limit === 0) break;
+    }
+  }
+
+  // Quit Day & Smoke-Free Phases (strict 0/day)
+  phases.push(
     {
       stage: 'quit_day',
-      title: 'Quit Day',
+      title: 'Quit Day · 0/day',
       startDate: addDays(quit, 0),
       endDate: addDays(quit, 0),
-      dailyCigaretteLimit: isGradual ? Math.max(1, Math.round(cigsPerDay * 0.25)) : 0,
-      focus: 'Keep today light. Drink plenty of water, take short walks, and use SOS whenever a wave hits.',
+      dailyCigaretteLimit: 0,
+      focus: 'Zero cigarettes today. Use the 10-minute delay timer and 4-7-8 breathing whenever an urge hits.',
       notes: ''
     },
     {
       stage: 'first_week',
-      title: 'First Week',
+      title: 'First Smoke-Free Week',
       startDate: addDays(quit, 1),
       endDate: addDays(quit, 7),
       dailyCigaretteLimit: 0,
-      focus: 'Physical nicotine leaves your body in 72 hours. Celebrate every morning you wake up free.',
+      focus: 'Nicotine clears in 72 hours. Stick to your trigger replacements and log every clean day.',
       notes: ''
     },
     {
       stage: 'first_month',
-      title: 'First Month',
+      title: 'First Month Free',
       startDate: addDays(quit, 8),
       endDate: addDays(quit, 30),
       dailyCigaretteLimit: 0,
-      focus: 'Rewire daily routines around your main triggers. Notice deeper breaths and better sleep.',
+      focus: 'Keep daily routines anchored. Guard against "just one" urges during stress or social events.',
       notes: ''
     },
     {
@@ -55,10 +87,20 @@ export function generateQuitPlan(quitDateIso: string, approach: QuitApproach, ci
       startDate: addDays(quit, 31),
       endDate: addDays(quit, 365),
       dailyCigaretteLimit: 0,
-      focus: 'Guard against "just one" moments and enjoy the energy, savings, and calm you built.',
+      focus: 'Maintain zero cigarettes and track your long-term health and RM savings.',
       notes: ''
     }
-  ];
+  );
+
+  return phases;
+}
+
+export function getTodayPhase(phases: PlanPhase[], todayStr = new Date().toISOString().slice(0, 10)): PlanPhase | null {
+  if (!phases.length) return null;
+  const match = phases.find((p) => todayStr >= p.startDate && todayStr <= p.endDate);
+  if (match) return match;
+  if (todayStr < phases[0].startDate) return phases[0];
+  return phases[phases.length - 1];
 }
 
 export const TRIGGER_SUGGESTIONS: Record<TriggerType, { timeSlot: PlannerTask['timeSlot']; timeLabel: string; title: string }> = {
@@ -66,8 +108,8 @@ export const TRIGGER_SUGGESTIONS: Record<TriggerType, { timeSlot: PlannerTask['t
   stress: { timeSlot: 'midday', timeLabel: '12:30', title: '3 slow box-breathing rounds when tension rises' },
   after_meals: { timeSlot: 'midday', timeLabel: '13:30', title: 'Brush teeth or chew mint gum right after eating' },
   boredom: { timeSlot: 'afternoon', timeLabel: '15:30', title: 'Drink a cold glass of water and change rooms' },
-  social: { timeSlot: 'evening', timeLabel: '18:30', title: 'Hold a sparkling water and step outside for fresh air only' },
-  alcohol: { timeSlot: 'evening', timeLabel: '20:00', title: 'Swap first drink for a mocktail or herbal tea' }
+  social: { timeSlot: 'evening', timeLabel: '18:30', title: 'Hold a cold drink and step away from smoke areas' },
+  alcohol: { timeSlot: 'evening', timeLabel: '20:00', title: 'Swap first drink for sparkling water or herbal tea' }
 };
 
 export function generateDailyTasks(dateStr: string, triggers: TriggerType[]): PlannerTask[] {
@@ -76,7 +118,7 @@ export function generateDailyTasks(dateStr: string, triggers: TriggerType[]): Pl
       date: dateStr,
       timeSlot: 'morning',
       timeLabel: '07:30',
-      title: 'Deep breath & full glass of water on waking',
+      title: 'Delay first urge by 10 minutes + full glass of water',
       completed: false,
       order: 0
     }
@@ -100,7 +142,7 @@ export function generateDailyTasks(dateStr: string, triggers: TriggerType[]): Pl
     date: dateStr,
     timeSlot: 'evening',
     timeLabel: '21:30',
-    title: 'Evening wind-down: log one win from today',
+    title: 'Record today’s cigarette count before midnight',
     completed: false,
     order: order++
   });

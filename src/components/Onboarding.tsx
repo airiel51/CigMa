@@ -20,8 +20,12 @@ export function Onboarding({ onComplete }: Props) {
   const [priceError, setPriceError] = useState('');
   const [triggers, setTriggers] = useState<TriggerType[]>(['stress', 'coffee']);
   const [whyQuitting, setWhyQuitting] = useState('');
-  const [approach, setApproach] = useState<QuitApproach>('cold_turkey');
-  const [quitDate, setQuitDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [approach, setApproach] = useState<QuitApproach>('gradual');
+  const [quitDate, setQuitDate] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 21);
+    return d.toISOString().slice(0, 10);
+  });
   const [notifStatus, setNotifStatus] = useState<'idle' | 'granted' | 'denied'>('idle');
 
   const isStandalone =
@@ -223,9 +227,9 @@ export function Onboarding({ onComplete }: Props) {
               <div className="space-y-2.5">
                 {(
                   [
-                    ['cold_turkey', 'Cold turkey', 'Pick a clear Quit Day and go smoke-free from there.'],
-                    ['gradual', 'Gradual taper', 'Step down gently over a week before your Quit Day.'],
-                    ['undecided', 'Still deciding', 'Explore tools and calm habits at your own speed.']
+                    ['gradual', 'Strict Weekly Halving (Recommended)', 'Cut to half in Week 1, half again in Week 2, until 0 on Quit Day.'],
+                    ['cold_turkey', 'Cold turkey', 'Pick a Quit Day and go straight to 0 cigarettes/day.'],
+                    ['undecided', 'Flexible taper', 'Use the halving schedule at your own pace.']
                   ] as const
                 ).map(([val, label, desc]) => (
                   <button
@@ -244,14 +248,29 @@ export function Onboarding({ onComplete }: Props) {
                 ))}
               </div>
               <label className="block pt-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#5a7068] dark:text-[#9cb2a9]">Target Quit Date</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5a7068] dark:text-[#9cb2a9]">Target Stop Date</span>
                 <input
                   type="date"
+                  min={new Date().toISOString().slice(0, 10)}
                   value={quitDate}
                   onChange={(e) => setQuitDate(e.target.value)}
                   className="mt-1.5 w-full rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#6b9080]"
                 />
               </label>
+              {/* Live Weekly Halving Preview */}
+              <div className="rounded-2xl bg-[#f3ede2] dark:bg-[#141b19] p-3.5 space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#446353] dark:text-[#9fc5b5]">
+                  Your Strict Stopping Plan
+                </div>
+                {generateQuitPlan(quitDate + 'T08:00:00', approach, cigsPerDay)
+                  .slice(0, 4)
+                  .map((p, idx) => (
+                    <div key={idx} className="flex items-center justify-between text-xs">
+                      <span className="font-semibold">{p.title}</span>
+                      <span className="text-[#5a7068] dark:text-[#9cb2a9]">{p.startDate}</span>
+                    </div>
+                  ))}
+              </div>
             </div>
           )}
 

@@ -33,10 +33,15 @@ describe('CigMa core logic', () => {
     expect(reset.nextShownIds.length).toBe(1);
   });
 
-  it('generates 5 quit plan phases and trigger-based daily tasks', () => {
-    const phases = generateQuitPlan('2026-12-08T08:00:00.000Z', 'gradual', 20);
-    expect(phases).toHaveLength(5);
-    expect(phases[0].dailyCigaretteLimit).toBe(12);
+  it('generates weekly halving taper schedule down to 0 on Quit Day', () => {
+    const start = new Date('2026-12-01T00:00:00.000Z');
+    const phases = generateQuitPlan('2026-12-22T08:00:00.000Z', 'gradual', 20, start);
+    // 21 days = 3 taper weeks (10 -> 5 -> 2) + 4 smoke-free phases (0)
+    expect(phases[0].dailyCigaretteLimit).toBe(10);
+    expect(phases[1].dailyCigaretteLimit).toBe(5);
+    expect(phases[2].dailyCigaretteLimit).toBe(2);
+    expect(phases[3].stage).toBe('quit_day');
+    expect(phases[3].dailyCigaretteLimit).toBe(0);
 
     const tasks = generateDailyTasks('2026-12-08', ['coffee', 'stress']);
     expect(tasks.length).toBe(4); // morning + 2 triggers + evening
