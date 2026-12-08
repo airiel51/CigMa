@@ -89,7 +89,7 @@ export function HomeScreen({
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Minimal editorial header */}
+      {/* Minimal editorial header with CigMa logo */}
       <header className="pt-3 flex items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.14em] text-[#6a7d71] dark:text-[#98aba0] font-semibold">
@@ -97,12 +97,13 @@ export function HomeScreen({
           </p>
           <h1 className="text-3xl font-semibold mt-0.5">{profile.name}</h1>
         </div>
-        <img
-          src={`${import.meta.env.BASE_URL}illustrations/welcome-botanical.svg`}
-          alt=""
-          aria-hidden="true"
-          className="w-20 h-14 object-contain handdrawn-img shrink-0"
-        />
+        <div className="flex items-center gap-2 shrink-0">
+          <img
+            src={`${import.meta.env.BASE_URL}icons/cigma-logo.svg`}
+            alt="CigMa logo"
+            className="w-11 h-11 rounded-2xl shadow-xs"
+          />
+        </div>
       </header>
 
       {/* Single Hero Card: Smoke-Free Sanctuary + Primary SOS Action */}

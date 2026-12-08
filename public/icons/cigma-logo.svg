@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="cmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f0e4"/>
+      <stop offset="52%" stop-color="#dce7dd"/>
+      <stop offset="100%" stop-color="#87a692"/>
+    </linearGradient>
+    <radialGradient id="cmSun" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#fdfaf4" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#fdfaf4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="46" fill="url(#cmBg)"/>
+  <circle cx="96" cy="92" r="64" fill="url(#cmSun)"/>
+  <!-- Open organic C breath-arc -->
+  <path d="M 134 62 A 50 50 0 1 0 134 130" stroke="#364f40" stroke-width="8.5" stroke-linecap="round"/>
+  <!-- Sprouting twin eucalyptus leaves inside the C -->
+  <path d="M 96 124 C 96 102, 98 82, 106 66" stroke="#364f40" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 98 96 C 78 88, 74 70, 88 64 C 100 62, 104 80, 98 96 Z" fill="#4f725d" fill-opacity="0.28" stroke="#364f40" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M 101 106 C 118 98, 128 84, 118 74 C 106 72, 98 88, 101 106 Z" fill="#4f725d" fill-opacity="0.2" stroke="#364f40" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Warm terracotta morning sun dot -->
+  <circle cx="138" cy="96" r="8" fill="#cf8163"/>
+</svg>

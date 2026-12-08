@@ -12,6 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
+        'icons/cigma-logo.svg',
         'icons/apple-touch-icon.svg',
         'icons/icon-192.svg',
         'icons/icon-512.svg',
