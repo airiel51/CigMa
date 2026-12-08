@@ -78,6 +78,13 @@ export interface ChatMessage {
   createdAt: string;
 }
 
+export interface DailyLog {
+  date: string; // YYYY-MM-DD
+  smoked: boolean;
+  count: number;
+  updatedAt: string;
+}
+
 class CigMaDB extends Dexie {
   profile!: Table<UserProfile, 'me'>;
   planPhases!: Table<PlanPhase, number>;
@@ -86,6 +93,7 @@ class CigMaDB extends Dexie {
   checkins!: Table<MoodCheckin, number>;
   cravingLogs!: Table<CravingLog, number>;
   chatMessages!: Table<ChatMessage, number>;
+  dailyLogs!: Table<DailyLog, string>;
 
   constructor() {
     super('cigma_db_v1');
@@ -97,6 +105,9 @@ class CigMaDB extends Dexie {
       checkins: '++id, createdAt',
       cravingLogs: '++id, createdAt',
       chatMessages: '++id, createdAt'
+    });
+    this.version(2).stores({
+      dailyLogs: 'date'
     });
   }
 }

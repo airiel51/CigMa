@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Award, HeartPulse, TrendingDown } from 'lucide-react';
+import { Award, Calendar, HeartPulse, TrendingDown } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, type CravingLog, type MoodCheckin, type UserProfile } from '../db';
+import { db, type CravingLog, type DailyLog, type MoodCheckin, type UserProfile } from '../db';
 import { calculateQuitStats, HEALTH_TIMELINE, MILESTONES } from '../lib/stats';
 import { decryptText } from '../lib/crypto';
 
 const EMPTY_CHECKINS: MoodCheckin[] = [];
 const EMPTY_CRAVINGS: CravingLog[] = [];
+const EMPTY_LOGS: DailyLog[] = [];
 
 interface Props {
   profile: UserProfile;
@@ -30,7 +31,31 @@ export function ProgressScreen({ profile }: Props) {
     [],
     EMPTY_CRAVINGS
   );
+  const dailyLogs = useLiveQuery(() => db.dailyLogs.toArray(), [], EMPTY_LOGS);
   const [decryptedNotes, setDecryptedNotes] = useState<Record<number, string>>({});
+
+  // Build current month calendar data
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const monthLabel = now.toLocaleString('default', { month: 'long', year: 'numeric' });
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
+  const todayStr = now.toISOString().slice(0, 10);
+  const logByDate = new Map(dailyLogs.map((l) => [l.date, l]));
+  const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+  const smokeFreeThisMonth = dailyLogs.filter((l) => l.date.startsWith(monthPrefix) && !l.smoked).length;
+
+  const toggleCalendarDay = async (dateStr: string) => {
+    const existing = logByDate.get(dateStr);
+    if (!existing) {
+      await db.dailyLogs.put({ date: dateStr, smoked: false, count: 0, updatedAt: new Date().toISOString() });
+    } else if (!existing.smoked) {
+      await db.dailyLogs.put({ date: dateStr, smoked: true, count: 1, updatedAt: new Date().toISOString() });
+    } else {
+      await db.dailyLogs.delete(dateStr);
+    }
+  };
 
   useEffect(() => {
     if (checkins.length === 0) return;
@@ -97,6 +122,65 @@ export function ProgressScreen({ profile }: Props) {
 
       {section === 'overview' && (
         <div className="space-y-5">
+          {/* Monthly Smoke-Free Calendar */}
+          <section className="organic-card rounded-[28px] p-5 space-y-3.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667a6f] dark:text-[#98aba0] flex items-center gap-1.5">
+                <Calendar className="w-4 h-4 text-[#446353]" />
+                {monthLabel}
+              </span>
+              <span className="text-xs font-semibold text-[#446353] dark:text-[#9fc5b5]">
+                {smokeFreeThisMonth} clean day{smokeFreeThisMonth === 1 ? '' : 's'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] font-semibold text-[#7b8d82]">
+              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                <div key={i}>{d}</div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5">
+              {Array.from({ length: firstDayOfWeek }).map((_, i) => (
+                <div key={`empty-${i}`} />
+              ))}
+              {Array.from({ length: daysInMonth }).map((_, idx) => {
+                const dayNum = idx + 1;
+                const dateStr = `${monthPrefix}-${String(dayNum).padStart(2, '0')}`;
+                const log = logByDate.get(dateStr);
+                const isToday = dateStr === todayStr;
+                return (
+                  <button
+                    key={dateStr}
+                    type="button"
+                    onClick={() => toggleCalendarDay(dateStr)}
+                    title={log ? (log.smoked ? `Smoked ${log.count}` : 'Smoke-free') : 'Tap to log'}
+                    className={`h-9 min-h-0 rounded-xl text-xs font-semibold flex flex-col items-center justify-center tap-scale ${
+                      log && !log.smoked
+                        ? 'bg-[#446353] text-[#fdfaf4]'
+                        : log?.smoked
+                          ? 'bg-[#cf8163] text-[#fdfaf4]'
+                          : 'bg-[#f3ede2] dark:bg-[#141b16] text-[#4c5e53] dark:text-[#b4c5bc]'
+                    } ${isToday ? 'ring-2 ring-[#446353] ring-offset-1 dark:ring-offset-[#131915]' : ''}`}
+                  >
+                    <span>{dayNum}</span>
+                    {log?.smoked && <span className="text-[8px] leading-none opacity-90">{log.count}</span>}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] text-[#667a6f] dark:text-[#98aba0] pt-1">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#446353]" /> Smoke-free
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#cf8163]" /> Smoked
+              </span>
+              <span>Tap any day to log</span>
+            </div>
+          </section>
+
           <section className="grid grid-cols-2 gap-3">
             <div className="rounded-[26px] calm-gradient p-5 border border-[#5d7666]/10">
               <div className="text-xs text-[#5d7366] dark:text-[#9cb2a6]">Money saved</div>

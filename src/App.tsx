@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CalendarCheck2, Home, MessageCircleHeart, TrendingUp, User } from 'lucide-react';
+import { CalendarCheck2, Home, TrendingUp, User } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import { getQuitStage } from './lib/planGenerator';
@@ -113,10 +113,9 @@ export function App() {
     );
   }
 
-  const navItems: { id: Exclude<Tab, 'sos' | 'auth'>; label: string; Icon: typeof Home }[] = [
+  const navItems: { id: Exclude<Tab, 'sos' | 'auth' | 'companion'>; label: string; Icon: typeof Home }[] = [
     { id: 'home', label: en.tabs.home, Icon: Home },
     { id: 'planner', label: en.tabs.planner, Icon: CalendarCheck2 },
-    { id: 'companion', label: en.tabs.companion, Icon: MessageCircleHeart },
     { id: 'progress', label: en.tabs.progress, Icon: TrendingUp },
     { id: 'profile', label: en.tabs.profile, Icon: User }
   ];
@@ -148,7 +147,7 @@ export function App() {
         aria-label="Primary navigation"
         className="fixed bottom-0 left-0 right-0 px-4 pb-[calc(var(--safe-bottom)+12px)] pt-6 z-40 pointer-events-none bg-gradient-to-t from-[#f7f3eb] via-[#f7f3eb]/90 to-transparent dark:from-[#131915] dark:via-[#131915]/90"
       >
-        <div className="max-w-md mx-auto organic-card rounded-full grid grid-cols-5 p-1.5 shadow-lg pointer-events-auto">
+        <div className="max-w-md mx-auto organic-card rounded-full grid grid-cols-4 p-1.5 shadow-lg pointer-events-auto">
           {navItems.map(({ id, label, Icon }) => {
             const active = tab === id;
             return (

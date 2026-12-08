@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
-import { Bookmark, ChevronDown, ChevronRight, Heart, Share2, Wind } from 'lucide-react';
+import { Bookmark, Check, ChevronDown, ChevronRight, Clock, Heart, Minus, Plus, Share2, Wind } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, type MoodCheckin, type PlannerTask, type UserProfile } from '../db';
+import { db, type DailyLog, type MoodCheckin, type PlannerTask, type UserProfile } from '../db';
 import { calculateQuitStats } from '../lib/stats';
 import { getTimeOfDay, type Tip } from '../lib/tipEngine';
 import { encryptText } from '../lib/crypto';
@@ -45,9 +45,12 @@ export function HomeScreen({
   const [cravingLevel, setCravingLevel] = useState(3);
   const [note, setNote] = useState('');
   const [checkedIn, setCheckedIn] = useState(false);
+  const [smokedPickerOpen, setSmokedPickerOpen] = useState(false);
+  const [smokedCount, setSmokedCount] = useState(1);
 
   const today = new Date().toISOString().slice(0, 10);
   const tasks = useLiveQuery(() => db.tasks.where('date').equals(today).toArray(), [today], EMPTY_TASKS);
+  const todayLog = useLiveQuery(() => db.dailyLogs.get(today), [today]);
   const completedCount = tasks.filter((t) => t.completed).length;
 
   useEffect(() => {
@@ -57,6 +60,26 @@ export function HomeScreen({
 
   const stats = calculateQuitStats(profile, now);
   const tod = getTimeOfDay(now);
+
+  // Countdown until today ends (midnight)
+  const endOfDay = new Date(now);
+  endOfDay.setHours(23, 59, 59, 999);
+  const leftSec = Math.max(0, Math.floor((endOfDay.getTime() - now.getTime()) / 1000));
+  const leftH = Math.floor(leftSec / 3600);
+  const leftM = Math.floor((leftSec % 3600) / 60);
+  const leftS = leftSec % 60;
+  const dayPct = Math.min(100, Math.round(((86400 - leftSec) / 86400) * 100));
+
+  const saveDailyLog = async (smoked: boolean, count: number) => {
+    const entry: DailyLog = {
+      date: today,
+      smoked,
+      count: smoked ? Math.max(1, count) : 0,
+      updatedAt: new Date().toISOString()
+    };
+    await db.dailyLogs.put(entry);
+    setSmokedPickerOpen(false);
+  };
 
   const shareTip = async () => {
     const text = `CigMa Tip: ${currentTip.title} — ${currentTip.body}`;
@@ -129,6 +152,107 @@ export function HomeScreen({
           <Wind className="w-4 h-4" />
           <span>Craving right now? Take a calm breath</span>
         </button>
+
+        {/* Day countdown timer */}
+        <div className="pt-1 space-y-1.5">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[#54695d] dark:text-[#a8bab0]">
+            <span className="flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5" />
+              Time left in today
+            </span>
+            <span className="tabular-nums font-semibold">
+              {String(leftH).padStart(2, '0')}h {String(leftM).padStart(2, '0')}m {String(leftS).padStart(2, '0')}s
+            </span>
+          </div>
+          <div className="h-1.5 rounded-full bg-black/8 dark:bg-white/10 overflow-hidden">
+            <div className="h-full bg-[#446353] rounded-full transition-all duration-1000" style={{ width: `${dayPct}%` }} />
+          </div>
+        </div>
+      </section>
+
+      {/* Daily Smoke Check-In with Praise / Motivation */}
+      <section className="organic-card rounded-[28px] p-5 space-y-3.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b8275] dark:text-[#9cb2a6]">
+            Today&rsquo;s Record
+          </span>
+          {todayLog && (
+            <span className="text-xs font-semibold text-[#446353] dark:text-[#9fc5b5]">
+              {todayLog.smoked ? `${todayLog.count} logged` : 'Smoke-free'}
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => saveDailyLog(false, 0)}
+            className={`rounded-2xl py-3 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 tap-scale ${
+              todayLog && !todayLog.smoked
+                ? 'bg-[#446353] text-[#fdfaf4]'
+                : 'bg-[#f3ede2] dark:bg-[#141b16]'
+            }`}
+          >
+            <Check className="w-4 h-4" />
+            <span>Smoke-free (0)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSmokedCount(todayLog?.smoked ? todayLog.count : 1);
+              setSmokedPickerOpen((v) => !v);
+            }}
+            className={`rounded-2xl py-3 px-3 text-xs font-semibold tap-scale ${
+              todayLog?.smoked
+                ? 'bg-[#cf8163] text-[#fdfaf4]'
+                : 'bg-[#f3ede2] dark:bg-[#141b16]'
+            }`}
+          >
+            I smoked today
+          </button>
+        </div>
+
+        {smokedPickerOpen && (
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSmokedCount((c) => Math.max(1, c - 1))}
+                aria-label="Decrease count"
+                className="w-10 h-10 min-h-0 rounded-full bg-[#f3ede2] dark:bg-[#141b16] flex items-center justify-center tap-scale"
+              >
+                <Minus className="w-4 h-4" />
+              </button>
+              <span className="w-10 text-center font-display text-xl font-semibold tabular-nums">{smokedCount}</span>
+              <button
+                type="button"
+                onClick={() => setSmokedCount((c) => Math.min(60, c + 1))}
+                aria-label="Increase count"
+                className="w-10 h-10 min-h-0 rounded-full bg-[#f3ede2] dark:bg-[#141b16] flex items-center justify-center tap-scale"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => saveDailyLog(true, smokedCount)}
+              className="rounded-full bg-[#cf8163] text-[#fdfaf4] px-5 py-2.5 text-xs font-semibold tap-scale"
+            >
+              Save ({smokedCount})
+            </button>
+          </div>
+        )}
+
+        {todayLog && !todayLog.smoked && (
+          <p className="text-xs text-[#3b5a49] dark:text-[#a8d1bb] bg-[#e5eee6] dark:bg-[#1e2f25] rounded-2xl px-4 py-3 leading-relaxed">
+            Well done, {profile.name}. Another clean day locked in. Your lungs, heart, and wallet all gained from today.
+          </p>
+        )}
+        {todayLog && todayLog.smoked && (
+          <p className="text-xs text-[#6e4736] dark:text-[#e8c3b2] bg-[#f4e5dd] dark:bg-[#2d211c] rounded-2xl px-4 py-3 leading-relaxed">
+            You logged {todayLog.count} today. Thanks for being honest with yourself. Reset now and let the next hour be smoke-free—progress still counts.
+          </p>
+        )}
       </section>
 
       {/* Quiet Editorial Tip of the Moment */}
