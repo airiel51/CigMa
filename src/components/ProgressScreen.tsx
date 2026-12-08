@@ -1,0 +1,231 @@
+import { useEffect, useState } from 'react';
+import { Award, HeartPulse, TrendingDown } from 'lucide-react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, type CravingLog, type MoodCheckin, type UserProfile } from '../db';
+import { calculateQuitStats, HEALTH_TIMELINE, MILESTONES } from '../lib/stats';
+import { decryptText } from '../lib/crypto';
+
+const EMPTY_CHECKINS: MoodCheckin[] = [];
+const EMPTY_CRAVINGS: CravingLog[] = [];
+
+interface Props {
+  profile: UserProfile;
+}
+
+type Section = 'overview' | 'health' | 'journal';
+
+export function ProgressScreen({ profile }: Props) {
+  const [section, setSection] = useState<Section>('overview');
+  const stats = calculateQuitStats(profile);
+  const exactHours = stats.elapsedMs / (1000 * 60 * 60);
+  const exactDays = exactHours / 24;
+
+  const checkins = useLiveQuery(
+    () => db.checkins.orderBy('createdAt').reverse().limit(14).toArray(),
+    [],
+    EMPTY_CHECKINS
+  );
+  const cravingLogs = useLiveQuery(
+    () => db.cravingLogs.orderBy('createdAt').reverse().limit(14).toArray(),
+    [],
+    EMPTY_CRAVINGS
+  );
+  const [decryptedNotes, setDecryptedNotes] = useState<Record<number, string>>({});
+
+  useEffect(() => {
+    if (checkins.length === 0) return;
+    let active = true;
+    Promise.all(
+      checkins.map(async (c) => [c.id ?? 0, await decryptText(c.note)] as const)
+    ).then((pairs) => {
+      if (active) setDecryptedNotes(Object.fromEntries(pairs));
+    });
+    return () => {
+      active = false;
+    };
+  }, [checkins]);
+
+  const avgCraving = checkins.length
+    ? (checkins.reduce((sum, c) => sum + c.cravingLevel, 0) / checkins.length).toFixed(1)
+    : '—';
+  const passedCount = cravingLogs.filter((c) => c.outcome !== 'slipped').length;
+
+  const chartPoints = [...checkins].reverse();
+  const polyPoints = chartPoints
+    .map((c, idx) => {
+      const x = chartPoints.length > 1 ? (idx / (chartPoints.length - 1)) * 260 + 10 : 140;
+      const y = 90 - (c.cravingLevel / 10) * 75;
+      return `${x},${y}`;
+    })
+    .join(' ');
+
+  return (
+    <div className="space-y-6 pb-6">
+      <header className="pt-3 flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-semibold">Progress</h1>
+          <p className="text-xs text-[#667a6f] dark:text-[#98aba0] mt-0.5">Every smoke-free hour is real healing</p>
+        </div>
+        <img
+          src="/illustrations/progress-bloom.svg"
+          alt="Hand-drawn blooming botanical sunrise"
+          className="w-20 h-14 object-contain handdrawn-img shrink-0"
+        />
+      </header>
+
+      {/* Clean segmented control to eliminate scroll clutter */}
+      <div className="organic-card rounded-full p-1 grid grid-cols-3 text-xs font-semibold">
+        {(
+          [
+            ['overview', 'Overview'],
+            ['health', 'Health'],
+            ['journal', 'Journal']
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setSection(id)}
+            className={`py-2.5 rounded-full transition-colors tap-scale ${
+              section === id ? 'bg-[#446353] text-[#fdfaf4]' : 'text-[#667a6f] dark:text-[#98aba0]'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {section === 'overview' && (
+        <div className="space-y-5">
+          <section className="grid grid-cols-2 gap-3">
+            <div className="rounded-[26px] calm-gradient p-5 border border-[#5d7666]/10">
+              <div className="text-xs text-[#5d7366] dark:text-[#9cb2a6]">Money saved</div>
+              <div className="font-display text-2xl font-semibold mt-1">
+                {profile.currency}
+                {stats.moneySaved.toFixed(0)}
+              </div>
+            </div>
+            <div className="rounded-[26px] lavender-gradient p-5 border border-[#5d7666]/10">
+              <div className="text-xs text-[#5d7366] dark:text-[#9cb2a6]">Avoided</div>
+              <div className="font-display text-2xl font-semibold mt-1">{stats.cigarettesAvoided}</div>
+            </div>
+            <div className="organic-card rounded-[26px] p-5">
+              <div className="text-xs text-[#667a6f] dark:text-[#98aba0]">Life regained</div>
+              <div className="font-display text-2xl font-semibold mt-1">{stats.lifeRegainedHours}h</div>
+            </div>
+            <div className="organic-card rounded-[26px] p-5">
+              <div className="text-xs text-[#667a6f] dark:text-[#98aba0]">Next milestone</div>
+              <div className="text-sm font-semibold mt-1">{stats.nextMilestone.label}</div>
+              <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-2.5 overflow-hidden">
+                <div className="h-full bg-[#446353] rounded-full" style={{ width: `${stats.nextMilestone.progressPct}%` }} />
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#667a6f] dark:text-[#98aba0] flex items-center gap-1.5">
+              <Award className="w-4 h-4" />
+              Milestones
+            </h2>
+            <div className="space-y-2.5">
+              {MILESTONES.map((m) => {
+                const unlocked = exactDays >= m.targetDays;
+                return (
+                  <div
+                    key={m.id}
+                    className={`rounded-3xl px-5 py-4 border transition-all ${
+                      unlocked
+                        ? 'bg-[#e3eee6] dark:bg-[#203227] border-[#446353]/30'
+                        : 'organic-card opacity-70'
+                    }`}
+                  >
+                    <div className="text-sm font-semibold">
+                      {unlocked ? '✦ ' : ''}
+                      {m.label}
+                    </div>
+                    <p className="text-xs text-[#5d7366] dark:text-[#a6b8ae] mt-0.5">{m.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {section === 'health' && (
+        <section className="space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#667a6f] dark:text-[#98aba0] flex items-center gap-1.5">
+            <HeartPulse className="w-4 h-4" />
+            Body Recovery Timeline
+          </div>
+          {HEALTH_TIMELINE.map((item) => {
+            const pct = Math.min(100, Math.round((exactHours / item.hours) * 100));
+            return (
+              <div key={item.label} className="organic-card rounded-3xl p-5">
+                <div className="flex justify-between text-sm font-semibold">
+                  <span>{item.label}</span>
+                  <span className="text-[#446353] dark:text-[#9fc5b5]">{pct}%</span>
+                </div>
+                <p className="text-xs text-[#5d7366] dark:text-[#a6b8ae] mt-1 leading-relaxed">{item.benefit}</p>
+                <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-3 overflow-hidden">
+                  <div className="h-full bg-[#446353] rounded-full transition-all" style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </section>
+      )}
+
+      {section === 'journal' && (
+        <div className="space-y-5">
+          <section className="organic-card rounded-[28px] p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667a6f] dark:text-[#98aba0] flex items-center gap-1.5">
+                <TrendingDown className="w-4 h-4 text-[#446353]" />
+                Craving Trend
+              </span>
+              <span className="text-xs font-semibold">Avg {avgCraving}/10</span>
+            </div>
+            {chartPoints.length >= 2 ? (
+              <svg viewBox="0 0 280 100" className="w-full h-24 overflow-visible" role="img" aria-label="Craving trend chart">
+                <polyline fill="none" stroke="#446353" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={polyPoints} />
+                {chartPoints.map((c, idx) => {
+                  const x = (idx / (chartPoints.length - 1)) * 260 + 10;
+                  const y = 90 - (c.cravingLevel / 10) * 75;
+                  return <circle key={c.id ?? idx} cx={x} cy={y} r="3.5" fill="#446353" />;
+                })}
+              </svg>
+            ) : (
+              <p className="text-xs text-[#667a6f] dark:text-[#98aba0]">Log 2 check-ins on Home to see your trend line.</p>
+            )}
+            <div className="text-xs text-[#5d7366] dark:text-[#a6b8ae]">
+              SOS waves navigated smoke-free: <strong>{passedCount}</strong> of {cravingLogs.length}
+            </div>
+          </section>
+
+          <section className="space-y-2.5">
+            {checkins.length === 0 ? (
+              <p className="text-xs text-center text-[#667a6f] dark:text-[#98aba0] py-6">
+                No check-ins yet. Tap &ldquo;How are you feeling?&rdquo; on Home anytime.
+              </p>
+            ) : (
+              checkins.slice(0, 8).map((c) => (
+                <div key={c.id} className="organic-card rounded-3xl px-5 py-4 text-xs">
+                  <div className="flex justify-between font-semibold">
+                    <span className="capitalize">
+                      {c.mood} · Craving {c.cravingLevel}/10
+                    </span>
+                    <span className="opacity-60">{new Date(c.createdAt).toLocaleDateString()}</span>
+                  </div>
+                  {c.id != null && decryptedNotes[c.id] && (
+                    <p className="mt-1.5 text-[#5d7366] dark:text-[#a6b8ae] leading-relaxed">{decryptedNotes[c.id]}</p>
+                  )}
+                </div>
+              ))
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

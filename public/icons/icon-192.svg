@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="cigmaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ede1"/>
+      <stop offset="55%" stop-color="#d7e4da"/>
+      <stop offset="100%" stop-color="#89a894"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#fdfaf4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fdfaf4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#cigmaBg)"/>
+  <circle cx="96" cy="90" r="60" fill="url(#halo)"/>
+  <circle cx="96" cy="96" r="50" fill="none" stroke="#3f5a4a" stroke-width="2.4" stroke-opacity="0.35"/>
+  <path d="M96 136 C 96 106, 96 78, 96 54" stroke="#364f40" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M96 54 C 122 70, 126 104, 96 128 C 66 104, 70 70, 96 54 Z" fill="#4f725d" fill-opacity="0.22" stroke="#364f40" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M96 94 C 107 88, 113 82, 115 75" stroke="#364f40" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+  <path d="M96 108 C 85 102, 79 96, 77 89" stroke="#364f40" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="124" cy="58" r="5.5" fill="#d18b6c" opacity="0.85"/>
+</svg>

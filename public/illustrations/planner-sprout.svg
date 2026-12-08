@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none">
+  <defs>
+    </defs>
+  <ellipse cx="120" cy="74" rx="88" ry="48" fill="#dfe8df" fill-opacity="0.55"/>
+  <!-- Open hand-drawn journal -->
+  <path d="M46 42 Q 84 32, 120 44 Q 156 32, 194 42 L 190 112 Q 154 102, 120 114 Q 86 102, 50 112 Z" fill="#fbf8f1" stroke="#4a5d52" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M120 44 L 120 114" stroke="#4a5d52" stroke-width="1.5"/>
+  <!-- Sketch lines on journal pages -->
+  <path d="M64 62 L 104 60 M64 76 L 102 74 M64 90 L 94 88" stroke="#859a8d" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M136 62 L 176 64 M136 76 L 172 78" stroke="#859a8d" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Little botanical sprig resting on page -->
+  <path d="M142 98 C 154 88, 166 78, 176 64" stroke="#4a6b57" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M158 84 C 148 76, 150 66, 160 68 C 166 72, 164 80, 158 84 Z" fill="#89a894" fill-opacity="0.65" stroke="#4a6b57" stroke-width="1.2"/>
+  <path d="M166 74 C 176 72, 182 78, 176 86 C 168 88, 164 80, 166 74 Z" fill="#cf8d70" fill-opacity="0.55" stroke="#784a36" stroke-width="1.2"/>
+</svg>

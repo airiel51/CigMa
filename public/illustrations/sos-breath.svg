@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <defs>
+    <radialGradient id="mistLav" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#c3b8d4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f7f3eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mistTeal" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#8eb5b2" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f7f3eb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="68" rx="85" ry="52" fill="url(#mistLav)"/>
+  <ellipse cx="120" cy="112" rx="102" ry="38" fill="url(#mistTeal)"/>
+  <!-- Hand-drawn crescent moon -->
+  <path d="M168 32 C 156 36, 154 52, 166 60 C 152 62, 142 50, 146 36 C 150 26, 160 24, 168 32 Z" fill="#e5c799" fill-opacity="0.7" stroke="#6b5c43" stroke-width="1.3"/>
+  <!-- Floating lotus petals -->
+  <path d="M120 44 C 132 62, 132 82, 120 92 C 108 82, 108 62, 120 44 Z" fill="#d9c6d8" fill-opacity="0.65" stroke="#574a61" stroke-width="1.5"/>
+  <path d="M120 92 C 98 84, 88 68, 96 56 C 108 58, 118 74, 120 92 Z" fill="#b8d0c7" fill-opacity="0.6" stroke="#456159" stroke-width="1.4"/>
+  <path d="M120 92 C 142 84, 152 68, 144 56 C 132 58, 122 74, 120 92 Z" fill="#b8d0c7" fill-opacity="0.6" stroke="#456159" stroke-width="1.4"/>
+  <!-- Gentle hand-drawn ocean ripples -->
+  <path d="M26 108 Q 58 96, 90 108 T 154 108 T 214 108" stroke="#4f7472" stroke-width="2" stroke-linecap="round"/>
+  <path d="M40 124 Q 72 114, 104 124 T 168 124 T 204 124" stroke="#6d928f" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+  <path d="M64 138 Q 92 131, 120 138 T 176 138" stroke="#8aa6a4" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+</svg>

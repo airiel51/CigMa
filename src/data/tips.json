@@ -1,0 +1,4202 @@
+﻿[
+  {
+    "id": "tip_001",
+    "category": "craving",
+    "title": "Ride the 3-minute wave",
+    "body": "Most cravings peak and soften within 3 to 5 minutes. Watch the wave rise and fall without fighting it.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_002",
+    "category": "craving",
+    "title": "Sip ice-cold water slowly",
+    "body": "Cold water gives your mouth and hands a fresh, crisp sensation that interrupts the smoking loop.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_003",
+    "category": "craving",
+    "title": "Try the 4-7-8 breath",
+    "body": "Inhale gently for 4 seconds, hold for 7, and exhale softly for 8. Your nervous system will downshift.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_004",
+    "category": "craving",
+    "title": "Change your room",
+    "body": "Standing up and stepping into a different space breaks the visual cue tied to the urge.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_005",
+    "category": "craving",
+    "title": "Press your feet into the floor",
+    "body": "Notice five things you can see and four you can touch. Grounding pulls you out of the craving loop.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_006",
+    "category": "craving",
+    "title": "Delay by ten minutes",
+    "body": "Tell yourself you can decide in ten minutes. Almost always, the urgency fades before the timer ends.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_007",
+    "category": "craving",
+    "title": "Keep your hands busy",
+    "body": "Hold a warm mug, doodle, or squeeze a stress ball to give your fingers a calm replacement.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_008",
+    "category": "craving",
+    "title": "Brush your teeth",
+    "body": "A clean, minty mouth makes the idea of smoke feel far less appealing.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_009",
+    "category": "craving",
+    "title": "Step outside for air only",
+    "body": "You still deserve a five-minute break, just take it with fresh air and slow shoulders.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_010",
+    "category": "craving",
+    "title": "Name the urge softly",
+    "body": "Say silently: This is just a passing craving, not an emergency. Naming it reduces its grip.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_011",
+    "category": "craving",
+    "title": "Chew something crisp",
+    "body": "Sugar-free mints, cinnamon sticks, or crunchy carrots satisfy the oral habit gently.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_012",
+    "category": "craving",
+    "title": "Unclench your jaw",
+    "body": "Cravings often hide in tight shoulders and a clenched jaw. Drop your shoulders and exhale.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_013",
+    "category": "craving",
+    "title": "Text a friend one line",
+    "body": "A quick hello shifts your focus from the urge to human connection.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_014",
+    "category": "craving",
+    "title": "Wash your hands with warm water",
+    "body": "A 30-second sensory reset can interrupt an automatic smoking cue.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_015",
+    "category": "craving",
+    "title": "Stretch your chest open",
+    "body": "Interlace your fingers behind your back and breathe into your ribs.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_016",
+    "category": "craving",
+    "title": "Hum a slow tune",
+    "body": "Humming stimulates the vagus nerve and naturally lengthens your exhale.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_017",
+    "category": "craving",
+    "title": "Drink herbal tea",
+    "body": "Chamomile, peppermint, or ginger tea gives warmth and ritual without nicotine.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_018",
+    "category": "craving",
+    "title": "Surf the urge",
+    "body": "Imagine the craving as an ocean swell. You do not need to stop it, just float until it passes.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_019",
+    "category": "craving",
+    "title": "Switch your coffee mug",
+    "body": "A different cup or a different chair disrupts the muscle memory of coffee-and-cigarette.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_020",
+    "category": "craving",
+    "title": "Read your Why note",
+    "body": "One glance at your personal reason reminds you what you are choosing instead.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_021",
+    "category": "craving",
+    "title": "Splash cool water on your face",
+    "body": "Cool water triggers the calming dive reflex and slows a racing heart.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_022",
+    "category": "craving",
+    "title": "Walk around the block",
+    "body": "Even four minutes of movement releases natural dopamine and clears restlessness.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_023",
+    "category": "craving",
+    "title": "Count backward from 50 by 3s",
+    "body": "A light mental puzzle occupies the exact working memory a craving tries to hijack.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_024",
+    "category": "craving",
+    "title": "Smell something fresh",
+    "body": "Citrus peel, lavender, or fresh coffee beans redirect your senses immediately.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_025",
+    "category": "craving",
+    "title": "Loosen your grip",
+    "body": "Notice if your hands are tense. Open your palms face-up on your lap and breathe.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_026",
+    "category": "craving",
+    "title": "Drink through a straw",
+    "body": "Sipping water through a straw mimics the hand-to-mouth rhythm safely.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_027",
+    "category": "craving",
+    "title": "Listen to one favorite song",
+    "body": "By the time the chorus ends, most acute cravings have already peaked.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_028",
+    "category": "craving",
+    "title": "Write three words about how you feel",
+    "body": "Putting feelings on paper turns vague tension into something manageable.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_029",
+    "category": "craving",
+    "title": "Open a window",
+    "body": "Letting fresh air in shifts the atmosphere and reminds your lungs how good clean air feels.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_030",
+    "category": "craving",
+    "title": "Peel an orange",
+    "body": "It occupies both hands, smells bright, and gives you a refreshing snack.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_031",
+    "category": "craving",
+    "title": "Do ten slow calf raises",
+    "body": "Gentle movement burns off the jittery edge of a midday urge.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_032",
+    "category": "craving",
+    "title": "Take a micro-shower or rinse",
+    "body": "Changing temperature resets your body state in under two minutes.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_033",
+    "category": "craving",
+    "title": "Play a 2-minute puzzle",
+    "body": "Short visual focus breaks the craving spiral without willpower strain.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_034",
+    "category": "craving",
+    "title": "Remember: urges shrink",
+    "body": "Every craving you ride out without smoking weakens the next one.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_035",
+    "category": "craving",
+    "title": "Breathe out longer than in",
+    "body": "A 4-second inhale and 6-second exhale signals safety to your brain.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_036",
+    "category": "mindset",
+    "title": "You are not losing a friend",
+    "body": "Nicotine only relieved the withdrawal it created. You are gaining calm, not giving up comfort.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_037",
+    "category": "mindset",
+    "title": "Progress over perfection",
+    "body": "Healing is not a straight line. Every smoke-free hour still counts toward your recovery.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_038",
+    "category": "mindset",
+    "title": "Be as kind as you would to a friend",
+    "body": "Self-criticism fuels stress, and stress fuels cravings. Warmth works better than guilt.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_039",
+    "category": "mindset",
+    "title": "Curiosity beats shame",
+    "body": "If a trigger surprises you, get curious: What was I needing right then? Rest? A pause?",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_040",
+    "category": "mindset",
+    "title": "You are already a non-smoker",
+    "body": "Identity shifts one choice at a time. Each time you pass on a cigarette, you prove it.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_041",
+    "category": "mindset",
+    "title": "Discomfort is temporary",
+    "body": "Feeling restless means your brain is recalibrating its receptors. That is healing in motion.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_042",
+    "category": "mindset",
+    "title": "One day is enough",
+    "body": "You do not have to solve next year today. Just care for this single day.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_043",
+    "category": "mindset",
+    "title": "Notice what is going right",
+    "body": "List one small thing that felt easier today than yesterday.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_044",
+    "category": "mindset",
+    "title": "Cravings are just memories",
+    "body": "An urge is an old habit knocking on the door. You do not have to invite it in.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_045",
+    "category": "mindset",
+    "title": "Rest is productive",
+    "body": "Early quitting takes real energy. Give yourself permission to go to bed a little earlier.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_046",
+    "category": "mindset",
+    "title": "Let go of all-or-nothing thinking",
+    "body": "A tough afternoon does not erase your commitment. Breathe and keep going.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_047",
+    "category": "mindset",
+    "title": "Celebrate quiet wins",
+    "body": "Walking past a store without buying a pack is a real victory.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_048",
+    "category": "mindset",
+    "title": "Your brain is rewiring",
+    "body": "Dopamine pathways normalize steadily over the first few weeks. Patience pays off.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_049",
+    "category": "mindset",
+    "title": "Separate the break from the smoke",
+    "body": "You still get to step outside, pause, and exhale, without lighting anything.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_050",
+    "category": "mindset",
+    "title": "Expect good days and bumpy days",
+    "body": "A random craving weeks in does not mean you are failing; it is just a stray echo.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_051",
+    "category": "mindset",
+    "title": "Speak gently to yourself",
+    "body": "Replace I have to resist with I get to breathe freely today.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_052",
+    "category": "mindset",
+    "title": "Ask what you really need",
+    "body": "Often a craving is hunger, fatigue, or needing five minutes alone.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_053",
+    "category": "mindset",
+    "title": "Trust the compound effect",
+    "body": "Small daily choices quietly build a completely different life.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_054",
+    "category": "mindset",
+    "title": "Release the perfectionist",
+    "body": "Showing up imperfectly beats giving up completely every single time.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_055",
+    "category": "mindset",
+    "title": "Anchor to your values",
+    "body": "Quitting is an act of self-respect, not punishment.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_056",
+    "category": "mindset",
+    "title": "Notice your inner weather",
+    "body": "Irritability is like a passing cloud, you are the sky behind it.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_057",
+    "category": "mindset",
+    "title": "You have done hard things before",
+    "body": "Remind yourself of one past challenge you navigated with patience.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_058",
+    "category": "mindset",
+    "title": "Keep promises small",
+    "body": "Promise yourself just the next hour. Keep it, then renew it.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_059",
+    "category": "mindset",
+    "title": "Welcome boredom",
+    "body": "Quiet moments without nicotine feel strange at first, then deeply peaceful.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_060",
+    "category": "mindset",
+    "title": "Reframe withdrawal",
+    "body": "That mild fog or restlessness is nicotine leaving the building.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_061",
+    "category": "mindset",
+    "title": "Protect your peace",
+    "body": "It is okay to say no to stressful plans during your first two weeks.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_062",
+    "category": "mindset",
+    "title": "Gratitude softens edges",
+    "body": "Name one thing your body did well for you today.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_063",
+    "category": "mindset",
+    "title": "Stay in the present minute",
+    "body": "Anxiety lives in tomorrow. Your lungs are calm right now.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_064",
+    "category": "mindset",
+    "title": "You deserve clean air",
+    "body": "Simple, steady breath is your natural baseline.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_065",
+    "category": "mindset",
+    "title": "No single urge lasts forever",
+    "body": "Even the loudest craving eventually runs out of steam.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_066",
+    "category": "mindset",
+    "title": "Notice your strength",
+    "body": "Choosing to quit takes quiet courage. Acknowledge yours today.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_067",
+    "category": "mindset",
+    "title": "Keep your inner voice calm",
+    "body": "A steady, reassuring tone calms the amygdala faster than strict rules.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_068",
+    "category": "mindset",
+    "title": "Let others support you",
+    "body": "Sharing your goal with one kind person lightens the load.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_069",
+    "category": "mindset",
+    "title": "Every morning is a fresh start",
+    "body": "Waking up smoke-free is a gift you give yourself daily.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_070",
+    "category": "mindset",
+    "title": "Peace grows with practice",
+    "body": "Calm is a skill you are strengthening with every breath.",
+    "stages": [
+      "prepare",
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_071",
+    "category": "health",
+    "title": "20 minutes in",
+    "body": "Your heart rate and blood pressure begin to settle toward normal almost immediately.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_072",
+    "category": "health",
+    "title": "12 hours in",
+    "body": "Carbon monoxide in your bloodstream drops, letting oxygen reach your cells freely.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_073",
+    "category": "health",
+    "title": "48 hours in",
+    "body": "Nerve endings begin to regenerate, gently sharpening your sense of smell and taste.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_074",
+    "category": "health",
+    "title": "72 hours in",
+    "body": "Bronchial tubes start to relax, making each deep breath feel smoother.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_075",
+    "category": "health",
+    "title": "Hydration helps recovery",
+    "body": "Drinking extra water helps flush residual metabolites and eases mild headaches.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_076",
+    "category": "health",
+    "title": "Notice your mornings",
+    "body": "Many people notice less throat tightness within the first two weeks.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_077",
+    "category": "health",
+    "title": "Circulation improves quickly",
+    "body": "Warmer hands and feet are an early sign of better blood flow.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_078",
+    "category": "health",
+    "title": "Lung cilia wake up",
+    "body": "Tiny hair-like cleaners in your airways start sweeping out old residue.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_079",
+    "category": "health",
+    "title": "A mild cough can be healing",
+    "body": "If you cough a little more at first, it is often your lungs clearing themselves.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_080",
+    "category": "health",
+    "title": "Sleep gets deeper",
+    "body": "Without late-day nicotine stimulation, your sleep cycles gradually become more restorative.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_081",
+    "category": "health",
+    "title": "Skin gets more oxygen",
+    "body": "Improved micro-circulation brings a healthier glow over the coming weeks.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_082",
+    "category": "health",
+    "title": "Energy steadies out",
+    "body": "Without nicotine spikes and crashes, afternoon energy becomes more even.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_083",
+    "category": "health",
+    "title": "Heart stress drops",
+    "body": "Your heart no longer has to work overtime against constricted blood vessels.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_084",
+    "category": "health",
+    "title": "Gums and teeth thank you",
+    "body": "Blood flow to your gums improves, supporting long-term oral health.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_085",
+    "category": "health",
+    "title": "Taste buds awaken",
+    "body": "Fresh fruit, herbs, and warm meals often taste noticeably richer after week one.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_086",
+    "category": "health",
+    "title": "Stamina builds quietly",
+    "body": "Stairs and brisk walks start feeling lighter within two to four weeks.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_087",
+    "category": "health",
+    "title": "Stress hormones balance",
+    "body": "Over time, baseline cortisol and anxiety actually drop below smoking levels.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_088",
+    "category": "health",
+    "title": "Immune cells recover",
+    "body": "White blood cells function more effectively in a smoke-free body.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_089",
+    "category": "health",
+    "title": "Steady blood sugar",
+    "body": "Small balanced snacks help smooth out early-quit energy dips.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_090",
+    "category": "health",
+    "title": "Gentle movement helps lungs",
+    "body": "A 10-minute walk encourages deep, clearing breaths.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_091",
+    "category": "health",
+    "title": "Caffeine hits stronger now",
+    "body": "Without smoke, your body processes caffeine slower, consider half-caf if you feel jittery.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_092",
+    "category": "health",
+    "title": "Protect your throat",
+    "body": "Warm water with honey and lemon soothes early airway sensitivity.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_093",
+    "category": "health",
+    "title": "Deep exhales clear stale air",
+    "body": "Full exhalations help your lungs expand more comfortably.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_094",
+    "category": "health",
+    "title": "Blood pressure thanks you",
+    "body": "Every smoke-free week supports calmer, healthier arteries.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_095",
+    "category": "health",
+    "title": "Sense of smell returns",
+    "body": "Rain, fresh laundry, and coffee aromas become more vivid.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_096",
+    "category": "health",
+    "title": "Better focus over time",
+    "body": "Once withdrawal passes, sustained concentration improves without constant breaks.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_097",
+    "category": "health",
+    "title": "Digestive rhythm adjusts",
+    "body": "Fiber, water, and walking keep digestion comfortable during the first weeks.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_098",
+    "category": "health",
+    "title": "Wound healing speeds up",
+    "body": "Higher oxygen levels help your body repair everyday wear faster.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_099",
+    "category": "health",
+    "title": "Voice sounds clearer",
+    "body": "Vocal cords become less irritated and more hydrated.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_100",
+    "category": "health",
+    "title": "One month milestone",
+    "body": "Lung function can improve noticeably within your first 30 to 90 days.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_101",
+    "category": "health",
+    "title": "One year horizon",
+    "body": "After a smoke-free year, coronary heart disease risk drops by about half.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_102",
+    "category": "health",
+    "title": "Restorative naps",
+    "body": "Short 15-minute rests can ease early fatigue without disrupting night sleep.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_103",
+    "category": "health",
+    "title": "Stretch your diaphragm",
+    "body": "Belly breathing massages your nervous system and expands lung capacity.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_104",
+    "category": "health",
+    "title": "Listen to your body",
+    "body": "If you consider NRT patches or gum, a doctor or pharmacist can tailor the dose.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_105",
+    "category": "health",
+    "title": "Your body wants to heal",
+    "body": "From the very first hour, your biology is working on your side.",
+    "stages": [
+      "quit_day",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_106",
+    "category": "motivation",
+    "title": "Picture your savings",
+    "body": "Watch your money-saved counter grow and earmark it for something joyful.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_107",
+    "category": "motivation",
+    "title": "Reclaim your time",
+    "body": "Ten cigarettes a day is nearly an hour of your life returned to you every day.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_108",
+    "category": "motivation",
+    "title": "Freedom from the clock",
+    "body": "No more planning trips, flights, or dinners around your next smoke break.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_109",
+    "category": "motivation",
+    "title": "Fresh clothes and hair",
+    "body": "Notice how clean your jacket, car, and home smell already.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_110",
+    "category": "motivation",
+    "title": "Be present in the moment",
+    "body": "You can stay at the table with people you love instead of stepping away.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_111",
+    "category": "motivation",
+    "title": "Look how far you have come",
+    "body": "Check your cigarettes-avoided number, every single one was a choice you made.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_112",
+    "category": "motivation",
+    "title": "Future you is grateful",
+    "body": "Every calm choice today is a quiet thank-you to yourself five years from now.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_113",
+    "category": "motivation",
+    "title": "Set a small reward",
+    "body": "Celebrate 7 days or 30 days with a book, meal, or experience funded by your savings.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_114",
+    "category": "motivation",
+    "title": "Notice your calm pride",
+    "body": "There is a quiet confidence that comes from keeping a promise to yourself.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_115",
+    "category": "motivation",
+    "title": "You are breaking a cycle",
+    "body": "Choosing freedom inspires the people around you, even when you do not realize it.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_116",
+    "category": "motivation",
+    "title": "No more running out",
+    "body": "Never again checking your pockets in a panic late at night.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_117",
+    "category": "motivation",
+    "title": "Breathe in the morning air",
+    "body": "Step outside and enjoy the crispness of the morning without smoke.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_118",
+    "category": "motivation",
+    "title": "Your energy is yours",
+    "body": "Invest your newfound clarity into a hobby, walk, or project you care about.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_119",
+    "category": "motivation",
+    "title": "Stack your wins",
+    "body": "One smoke-free day becomes a week, and a week becomes a new normal.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_120",
+    "category": "motivation",
+    "title": "Remember day one",
+    "body": "Look back at how bravely you started, honor that decision today.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_121",
+    "category": "motivation",
+    "title": "Freedom feels light",
+    "body": "Notice how much mental space opens up when you are not managing a habit.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_122",
+    "category": "motivation",
+    "title": "Celebrate your lungs",
+    "body": "Take one slow, full breath right now just to appreciate the space.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_123",
+    "category": "motivation",
+    "title": "Write a note to future you",
+    "body": "Jot down why you are proud today so you can read it on a tough afternoon.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_124",
+    "category": "motivation",
+    "title": "Enjoy real relaxation",
+    "body": "True calm comes from a settled nervous system, not a nicotine spike.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_125",
+    "category": "motivation",
+    "title": "Count the mornings",
+    "body": "Each smoke-free morning is proof that your new routine is working.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_126",
+    "category": "motivation",
+    "title": "Save for a treat",
+    "body": "Transfer your weekly cigarette budget into a dedicated fun jar or account.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_127",
+    "category": "motivation",
+    "title": "Notice your patience",
+    "body": "You are learning to sit with feelings calmly, a superpower beyond quitting.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_128",
+    "category": "motivation",
+    "title": "Your home feels fresher",
+    "body": "Clean air indoors makes your living space feel like a sanctuary.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_129",
+    "category": "motivation",
+    "title": "No more hiding or apologizing",
+    "body": "Live openly and comfortably in every room you walk into.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_130",
+    "category": "motivation",
+    "title": "Appreciate your resilience",
+    "body": "You have already survived 100% of your cravings so far.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_131",
+    "category": "motivation",
+    "title": "Keep your Why visible",
+    "body": "A short reminder on your lock screen or home card keeps your compass steady.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_132",
+    "category": "motivation",
+    "title": "Enjoy better workouts",
+    "body": "Walks, swims, and stretches feel smoother every week.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_133",
+    "category": "motivation",
+    "title": "You are worth the effort",
+    "body": "Caring for your health is never selfish, it is foundational.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_134",
+    "category": "motivation",
+    "title": "Savor small pleasures",
+    "body": "A warm tea, a sunny bench, a good laugh, all brighter without smoke.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_135",
+    "category": "motivation",
+    "title": "Look at the trend, not the hour",
+    "body": "Zoom out and see the upward curve of your recovery.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_136",
+    "category": "motivation",
+    "title": "Own your mornings",
+    "body": "Starting the day with water and breath sets a calm tone for everything after.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_137",
+    "category": "motivation",
+    "title": "Protect your streak gently",
+    "body": "Your streak is a celebration of care, not a source of pressure.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_138",
+    "category": "motivation",
+    "title": "Imagine 100 days from now",
+    "body": "Picture how natural and effortless breathing free will feel.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_139",
+    "category": "motivation",
+    "title": "You chose yourself",
+    "body": "That single decision changes everything that follows.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_140",
+    "category": "motivation",
+    "title": "Keep going, gently",
+    "body": "Slow and steady wins this race every single time.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_141",
+    "category": "lifestyle",
+    "title": "Redesign your morning",
+    "body": "Start with water, sunlight, and a stretch before reaching for coffee.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_142",
+    "category": "lifestyle",
+    "title": "Create a cozy evening ritual",
+    "body": "Herbal tea, dim lights, and a book signal your brain it is time to unwind.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_143",
+    "category": "lifestyle",
+    "title": "Keep mints in old spots",
+    "body": "Put sugar-free mints or a smooth stone where your pack used to sit.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_144",
+    "category": "lifestyle",
+    "title": "Refresh your space",
+    "body": "Wash a favorite jacket or air out your car to mark your fresh chapter.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_145",
+    "category": "lifestyle",
+    "title": "Move your body gently",
+    "body": "A 10-minute walk after meals replaces the old post-dinner habit effortlessly.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_146",
+    "category": "lifestyle",
+    "title": "Try a new drink",
+    "body": "Sparkling water with lime or iced green tea pairs cleanly with social moments.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_147",
+    "category": "lifestyle",
+    "title": "Eat steady meals",
+    "body": "Balanced protein and complex carbs prevent blood-sugar dips that mimic cravings.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_148",
+    "category": "lifestyle",
+    "title": "Guard your sleep",
+    "body": "A consistent bedtime makes the next day’s willpower twice as easy.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_149",
+    "category": "lifestyle",
+    "title": "Take real work breaks",
+    "body": "Stand up, look out a window, and stretch for three minutes every couple of hours.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_150",
+    "category": "lifestyle",
+    "title": "Keep hands happy at home",
+    "body": "Try a puzzle, knitting, sketching, or cooking something aromatic.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_151",
+    "category": "lifestyle",
+    "title": "Switch your seat",
+    "body": "Sitting in a different chair during morning coffee helps break old associations.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_152",
+    "category": "lifestyle",
+    "title": "Carry a water bottle",
+    "body": "Having cool water within reach makes healthy sipping automatic.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_153",
+    "category": "lifestyle",
+    "title": "Plan your commute",
+    "body": "Queue up a calming podcast or playlist for drives that used to include a smoke.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_154",
+    "category": "lifestyle",
+    "title": "Dial back caffeine slightly",
+    "body": "One less cup of coffee can noticeably reduce afternoon jitteriness.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_155",
+    "category": "lifestyle",
+    "title": "Spend time in green spaces",
+    "body": "Even five minutes near trees or sky lowers stress hormones.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_156",
+    "category": "lifestyle",
+    "title": "Tidy one small corner",
+    "body": "A calm environment quietly supports a calm mind.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_157",
+    "category": "lifestyle",
+    "title": "Prep easy snacks",
+    "body": "Sliced apples, nuts, or berries give you something crisp when boredom hits.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_158",
+    "category": "lifestyle",
+    "title": "Practice micro-meditations",
+    "body": "Three slow breaths before opening your laptop anchor your day.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_159",
+    "category": "lifestyle",
+    "title": "Limit alcohol early on",
+    "body": "Taking a short break from alcohol makes the first two weeks much smoother.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_160",
+    "category": "lifestyle",
+    "title": "Tell a close friend your plan",
+    "body": "Let them know whether you want check-ins or just quiet encouragement.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_161",
+    "category": "lifestyle",
+    "title": "Try box breathing before bed",
+    "body": "Four seconds in, four hold, four out, four hold prepares you for deep rest.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_162",
+    "category": "lifestyle",
+    "title": "Keep a pocket journal",
+    "body": "A two-line note in Cigma helps you spot patterns in your day.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_163",
+    "category": "lifestyle",
+    "title": "Swap after-meal lounging",
+    "body": "Clear the table or rinse dishes right away to bridge the post-meal window.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_164",
+    "category": "lifestyle",
+    "title": "Listen to brown noise or rain",
+    "body": "Soft ambient sound calms restlessness during focused work.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_165",
+    "category": "lifestyle",
+    "title": "Schedule something fun",
+    "body": "Having a movie, walk, or coffee with a friend gives your brain healthy rewards.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_166",
+    "category": "lifestyle",
+    "title": "Stretch your neck and shoulders",
+    "body": "Physical release reduces the urge to seek chemical relief.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_167",
+    "category": "lifestyle",
+    "title": "Declutter lighters and ashtrays",
+    "body": "Removing visual reminders makes staying free feel effortless.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_168",
+    "category": "lifestyle",
+    "title": "Try cinnamon toothpicks",
+    "body": "They offer flavor and hand-to-mouth comfort without nicotine.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_169",
+    "category": "lifestyle",
+    "title": "Take five minutes of quiet",
+    "body": "No phone, no tasks, just a calm pause to reset.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_170",
+    "category": "lifestyle",
+    "title": "Cook with bright herbs",
+    "body": "Enjoying your returning sense of taste turns meals into a celebration.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_171",
+    "category": "lifestyle",
+    "title": "Keep a calm playlist ready",
+    "body": "Music shifts mood in under sixty seconds.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_172",
+    "category": "lifestyle",
+    "title": "Walk while on phone calls",
+    "body": "Pacing gently keeps your body engaged during conversations that used to trigger smoking.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_173",
+    "category": "lifestyle",
+    "title": "Step into morning light",
+    "body": "Natural light within an hour of waking lifts mood and steadies circadian rhythm.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_174",
+    "category": "lifestyle",
+    "title": "Celebrate weekly rhythms",
+    "body": "Use Sunday evening to review your wins and set gentle intentions.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_175",
+    "category": "lifestyle",
+    "title": "Build a life you do not need to escape",
+    "body": "Small daily comforts make smoke-free living feel deeply satisfying.",
+    "stages": [
+      "prepare",
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_176",
+    "category": "relapse",
+    "title": "A slip is data, not defeat",
+    "body": "If you ever slip, pause without shame. Ask what triggered it and return to your plan right away.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_177",
+    "category": "relapse",
+    "title": "Watch out for the Just One myth",
+    "body": "The brain sometimes whispers that one cigarette will not hurt. Smile at the thought and let it pass.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_178",
+    "category": "relapse",
+    "title": "Plan for high-stress days",
+    "body": "Know your top two SOS tools before a hard week arrives.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_179",
+    "category": "relapse",
+    "title": "Beware of HALT",
+    "body": "Hungry, Angry, Lonely, or Tired, check these four whenever an unexpected urge appears.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_180",
+    "category": "relapse",
+    "title": "Celebration triggers are real",
+    "body": "Good news and parties can spark old habits too. Hold a cold drink and enjoy the moment smoke-free.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_181",
+    "category": "relapse",
+    "title": "Keep SOS one tap away",
+    "body": "Having Cigma SOS on your Home Screen gives you instant calm when you need it.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_182",
+    "category": "relapse",
+    "title": "Rehearse a polite No thanks",
+    "body": "A simple No thanks, I am good feels natural and confident in social settings.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_183",
+    "category": "relapse",
+    "title": "Notice romanticizing",
+    "body": "Memory edits out the cough and cost. Remind yourself of the whole picture gently.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_184",
+    "category": "relapse",
+    "title": "Change the script after arguments",
+    "body": "If tension rises, take a 5-minute walk before deciding anything.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_185",
+    "category": "relapse",
+    "title": "Stay alert during transitions",
+    "body": "Vacations, new jobs, or weather shifts can wake up old cues, plan a calm anchor.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_186",
+    "category": "relapse",
+    "title": "Never buy a pack just in case",
+    "body": "Keeping cigarettes nearby makes a tough minute much harder than it needs to be.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_187",
+    "category": "relapse",
+    "title": "Check in when you feel overly confident",
+    "body": "Feeling great is wonderful, just keep your gentle guard up around old triggers.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_188",
+    "category": "relapse",
+    "title": "Forgive yourself fast",
+    "body": "Guilt keeps people stuck. Self-compassion gets you back on track in minutes.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_189",
+    "category": "relapse",
+    "title": "Review your craving log",
+    "body": "Patterns show you exactly when to place a small replacement habit.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_190",
+    "category": "relapse",
+    "title": "Lean on your Companion",
+    "body": "Talking through a rough moment out loud or in chat takes away its secrecy and power.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_191",
+    "category": "relapse",
+    "title": "Step away from smoking areas",
+    "body": "Give yourself permission to stay indoors or stand upwind during breaks.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_192",
+    "category": "relapse",
+    "title": "Pair alcohol with water",
+    "body": "If you drink, alternate every glass with water and check in with yourself.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_193",
+    "category": "relapse",
+    "title": "Remember how hard day one was",
+    "body": "You already did the hardest part, protect the peace you earned.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_194",
+    "category": "relapse",
+    "title": "Keep a backup plan for travel",
+    "body": "Airports and long drives are easier with mints, playlists, and breathing timers ready.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_195",
+    "category": "relapse",
+    "title": "Notice subtle stress buildup",
+    "body": "Small daily pauses prevent the big overwhelm that triggers slips.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_196",
+    "category": "relapse",
+    "title": "Reach out before, not after",
+    "body": "Messaging a friend when an urge starts is a sign of wisdom, not weakness.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_197",
+    "category": "relapse",
+    "title": "Update your Why as you grow",
+    "body": "Your reasons for staying free can evolve, add new benefits you love.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_198",
+    "category": "relapse",
+    "title": "Treat a near-miss as a win",
+    "body": "Thinking about smoking and choosing not to is how permanent freedom is built.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_199",
+    "category": "relapse",
+    "title": "Avoid testing yourself",
+    "body": "You do not need to prove you can have just one. Freedom is not needing it at all.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_200",
+    "category": "relapse",
+    "title": "Reset your environment",
+    "body": "If a certain spot still triggers you, rearrange it slightly to make it feel new.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_201",
+    "category": "relapse",
+    "title": "Practice the 10-minute rule",
+    "body": "Never act on an impulse in the first ten minutes. Let your calm mind catch up.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_202",
+    "category": "relapse",
+    "title": "Celebrate recovery milestones",
+    "body": "Marking 30, 60, and 100 days reinforces your new identity.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_203",
+    "category": "relapse",
+    "title": "Notice emotional triggers",
+    "body": "Sadness or loneliness deserve real comfort, a call, a walk, or a warm shower.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_204",
+    "category": "relapse",
+    "title": "Keep your streak in perspective",
+    "body": "Even if you stumble, every smoke-free day you already lived still healed your body.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_205",
+    "category": "relapse",
+    "title": "Stay curious about urges",
+    "body": "Ask: What is this craving trying to protect me from right now?",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_206",
+    "category": "relapse",
+    "title": "Build a calm toolkit",
+    "body": "Breathing, water, walking, and Cigma SOS cover almost every scenario.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_207",
+    "category": "relapse",
+    "title": "Honor your boundaries",
+    "body": "You can leave a stressful gathering early to protect your peace.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "any",
+      "any"
+    ],
+    "moods": [
+      "any",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_208",
+    "category": "relapse",
+    "title": "Talk to a doctor if urges stay intense",
+    "body": "Evidence-based support like NRT or medication can be a gentle, effective bridge.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "morning",
+      "any"
+    ],
+    "moods": [
+      "high_craving",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_209",
+    "category": "relapse",
+    "title": "Tomorrow is always open",
+    "body": "No matter how today felt, you can choose clean air in the very next breath.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "afternoon",
+      "any"
+    ],
+    "moods": [
+      "stressed",
+      "any"
+    ]
+  },
+  {
+    "id": "tip_210",
+    "category": "relapse",
+    "title": "You are learning a lifelong skill",
+    "body": "Every week you practice staying free, it becomes quieter and more natural.",
+    "stages": [
+      "first_week",
+      "first_month",
+      "staying_free"
+    ],
+    "timeOfDay": [
+      "evening",
+      "any"
+    ],
+    "moods": [
+      "calm",
+      "any"
+    ]
+  }
+]

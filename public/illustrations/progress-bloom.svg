@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eab88a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#f7f3eb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Morning sun wash -->
+  <circle cx="152" cy="56" r="46" fill="url(#sunGlow)"/>
+  <circle cx="152" cy="56" r="22" fill="#e6b084" fill-opacity="0.65" stroke="#8a5a3d" stroke-width="1.4"/>
+  <!-- Soft organic hills -->
+  <path d="M16 138 Q 74 92, 136 122 T 226 118 L 226 148 L 16 148 Z" fill="#a7bfa9" fill-opacity="0.45" stroke="#496453" stroke-width="1.6"/>
+  <path d="M16 144 Q 108 112, 226 142" stroke="#5b7a66" stroke-width="1.5"/>
+  <!-- Flourishing hand-drawn botanical stem -->
+  <path d="M74 134 C 72 104, 82 74, 102 42" stroke="#3e5948" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M78 104 C 58 96, 52 80, 66 72 C 78 68, 84 86, 78 104 Z" fill="#7fa18b" fill-opacity="0.6" stroke="#3e5948" stroke-width="1.5"/>
+  <path d="M88 80 C 106 72, 118 82, 110 96 C 100 102, 88 94, 88 80 Z" fill="#9bb8a4" fill-opacity="0.6" stroke="#3e5948" stroke-width="1.5"/>
+  <!-- Terracotta flower bud -->
+  <path d="M102 42 C 92 30, 100 18, 110 24 C 120 18, 124 34, 102 42 Z" fill="#cf8668" fill-opacity="0.72" stroke="#6e402d" stroke-width="1.5"/>
+  <circle cx="116" cy="54" r="3" fill="#cf8668" opacity="0.7"/>
+</svg>
