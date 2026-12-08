@@ -17,6 +17,7 @@ export function Onboarding({ onComplete }: Props) {
   const [cigsPerDay, setCigsPerDay] = useState(12);
   const [yearsSmoked, setYearsSmoked] = useState(6);
   const [priceInput, setPriceInput] = useState('12');
+  const [priceError, setPriceError] = useState('');
   const [triggers, setTriggers] = useState<TriggerType[]>(['stress', 'coffee']);
   const [whyQuitting, setWhyQuitting] = useState('');
   const [approach, setApproach] = useState<QuitApproach>('cold_turkey');
@@ -160,11 +161,17 @@ export function Onboarding({ onComplete }: Props) {
                   value={priceInput}
                   onChange={(e) => {
                     const val = e.target.value;
-                    if (val === '' || /^\d*\.?\d{0,2}$/.test(val)) setPriceInput(val);
+                    if (val === '' || /^\d*\.?\d{0,2}$/.test(val)) {
+                      setPriceInput(val);
+                      if (priceError) setPriceError('');
+                    }
                   }}
-                  placeholder="12"
-                  className="mt-1.5 w-full rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] px-4 py-3 text-base outline-none focus:ring-2 focus:ring-[#6b9080]"
+                  placeholder="e.g. 12"
+                  className={`mt-1.5 w-full rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] px-4 py-3 text-base outline-none focus:ring-2 ${
+                    priceError ? 'ring-2 ring-rose-500 focus:ring-rose-500' : 'focus:ring-[#6b9080]'
+                  }`}
                 />
+                {priceError && <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5">{priceError}</p>}
               </label>
             </div>
           )}
@@ -296,7 +303,14 @@ export function Onboarding({ onComplete }: Props) {
 
       <button
         type="button"
-        onClick={() => (step < stepsCount - 1 ? setStep((s) => s + 1) : finishOnboarding())}
+        onClick={() => {
+          if (step === 1 && (!priceInput.trim() || Number(priceInput) <= 0)) {
+            setPriceError('Price per pack is needed.');
+            return;
+          }
+          if (step < stepsCount - 1) setStep((s) => s + 1);
+          else finishOnboarding();
+        }}
         className="mt-6 w-full rounded-2xl bg-[#5a8272] hover:bg-[#4e7264] text-white font-bold py-4 text-base shadow-sm flex items-center justify-center gap-2 tap-scale"
       >
         <span>{step < stepsCount - 1 ? 'Continue' : 'Start'}</span>
