@@ -79,7 +79,7 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
           <p className="text-xs text-[#5d7366] dark:text-[#9cb2a6]">
             {mode === 'login'
               ? 'Sign in to sync your quit plan across devices.'
-              : 'Save your progress securely with Supabase.'}
+              : 'Save your progress across devices.'}
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
 
         {!isSupabaseConfigured && (
           <div className="rounded-2xl bg-[#f1e8dc] dark:bg-[#27221c] px-4 py-3 text-xs text-[#665643] dark:text-[#d8cab8]">
-            Supabase env vars not set yet. Copy <code>.env.example</code> to <code>.env</code> and add your project URL and anon key.
+            Cloud sync is not available right now. You can continue offline on this device.
           </div>
         )}
 

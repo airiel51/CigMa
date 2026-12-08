@@ -158,42 +158,6 @@ export function ProfileScreen({ profile, onOpenAuth }: Props) {
         </div>
       </section>
 
-      {/* iPhone Widget & Shortcuts */}
-      <section className="rounded-3xl calm-gradient p-5 border border-white/70 dark:border-white/10 space-y-3">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#5a7068] dark:text-[#9cb2a9]">
-          iPhone Widget & Home Screen Shortcuts
-        </div>
-        <p className="text-xs text-[#4a5d56] dark:text-[#b7c7c0] leading-relaxed">
-          Open <code>/sos.html</code> or <code>/planner.html</code> in Safari and tap Share <Share className="inline w-3.5 h-3.5" /> → Add to Home Screen <PlusSquare className="inline w-3.5 h-3.5" /> for dedicated one-tap icons.
-        </p>
-        <div className="rounded-2xl bg-white/80 dark:bg-[#141b19]/80 p-3 text-xs space-y-2">
-          <div className="font-bold">Scriptable Widget Stats URL</div>
-          <div className="font-mono text-[11px] break-all opacity-80">{statsUrl}</div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(statsUrl);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 2000);
-              }}
-              className="px-3 py-2 rounded-xl bg-[#5a8272] text-white font-bold flex items-center gap-1.5 tap-scale"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              <span>{copied ? 'Copied' : 'Copy URL'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={syncStatsForWidget}
-              className="px-3 py-2 rounded-xl bg-[#f6f4ef] dark:bg-[#1c2623] font-bold tap-scale"
-            >
-              Sync now
-            </button>
-          </div>
-          {syncMsg && <div className="text-[11px] text-[#4f7766] dark:text-[#9fc5b5] font-semibold">{syncMsg}</div>}
-        </div>
-      </section>
-
       {/* Notifications */}
       <button
         type="button"

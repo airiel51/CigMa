@@ -16,7 +16,7 @@ export function Onboarding({ onComplete }: Props) {
   const [name, setName] = useState('');
   const [cigsPerDay, setCigsPerDay] = useState(12);
   const [yearsSmoked, setYearsSmoked] = useState(6);
-  const [pricePerPack, setPricePerPack] = useState(12);
+  const [priceInput, setPriceInput] = useState('12');
   const [triggers, setTriggers] = useState<TriggerType[]>(['stress', 'coffee']);
   const [whyQuitting, setWhyQuitting] = useState('');
   const [approach, setApproach] = useState<QuitApproach>('cold_turkey');
@@ -48,7 +48,7 @@ export function Onboarding({ onComplete }: Props) {
       name: name.trim() || 'Friend',
       cigarettesPerDay: Math.max(1, cigsPerDay),
       yearsSmoked: Math.max(0, yearsSmoked),
-      pricePerPack: Math.max(1, pricePerPack),
+      pricePerPack: Math.max(1, Number(priceInput) || 12),
       cigarettesPerPack: 20,
       currency: 'RM',
       triggers: triggers.length ? triggers : ['stress'],
@@ -155,11 +155,14 @@ export function Onboarding({ onComplete }: Props) {
               <label className="block">
                 <span className="text-sm font-semibold">Price per pack (RM):</span>
                 <input
-                  type="number"
-                  min={1}
-                  step="0.5"
-                  value={pricePerPack}
-                  onChange={(e) => setPricePerPack(Number(e.target.value))}
+                  type="text"
+                  inputMode="decimal"
+                  value={priceInput}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === '' || /^\d*\.?\d{0,2}$/.test(val)) setPriceInput(val);
+                  }}
+                  placeholder="12"
                   className="mt-1.5 w-full rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] px-4 py-3 text-base outline-none focus:ring-2 focus:ring-[#6b9080]"
                 />
               </label>
@@ -251,7 +254,7 @@ export function Onboarding({ onComplete }: Props) {
               <div className="rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] p-4 text-sm space-y-1.5">
                 <div><strong>Approach:</strong> {approach.replace('_', ' ')}</div>
                 <div><strong>Quit date:</strong> {quitDate}</div>
-                <div><strong>Est. monthly savings:</strong> RM{Math.round((cigsPerDay / 20) * pricePerPack * 30)}</div>
+                <div><strong>Est. monthly savings:</strong> RM{Math.round((cigsPerDay / 20) * (Number(priceInput) || 12) * 30)}</div>
               </div>
 
               {!isStandalone && (

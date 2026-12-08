@@ -143,10 +143,10 @@ export function App() {
         {tab === 'sos' && <SosScreen profile={profile} onClose={() => setTab('home')} />}
       </main>
 
-      {/* Floating Organic Bottom Tab Bar */}
+      {/* Floating Organic Bottom Tab Bar with smooth backdrop fade */}
       <nav
         aria-label="Primary navigation"
-        className="fixed bottom-0 left-0 right-0 px-4 pb-[calc(var(--safe-bottom)+12px)] pt-2 z-40 pointer-events-none"
+        className="fixed bottom-0 left-0 right-0 px-4 pb-[calc(var(--safe-bottom)+12px)] pt-6 z-40 pointer-events-none bg-gradient-to-t from-[#f7f3eb] via-[#f7f3eb]/90 to-transparent dark:from-[#131915] dark:via-[#131915]/90"
       >
         <div className="max-w-md mx-auto organic-card rounded-full grid grid-cols-5 p-1.5 shadow-lg pointer-events-auto">
           {navItems.map(({ id, label, Icon }) => {
