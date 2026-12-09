@@ -16,6 +16,8 @@ export function PlannerScreen({ profile }: Props) {
   const [newTitle, setNewTitle] = useState('');
   const [newTime, setNewTime] = useState('14:00');
   const [showPlan, setShowPlan] = useState(true);
+  const [showCutdown, setShowCutdown] = useState(true);
+  const [savedToast, setSavedToast] = useState(false);
 
   const tasks = useLiveQuery(() => db.tasks.where('date').equals(today).sortBy('order'), [today]) ?? [];
   const phases = useLiveQuery(() => db.planPhases.toArray(), []) ?? [];
@@ -103,6 +105,8 @@ export function PlannerScreen({ profile }: Props) {
     await db.profile.update('me', {
       customDailyLimits: { ...(profile.customDailyLimits ?? {}), [date]: clamped }
     });
+    setSavedToast(true);
+    setTimeout(() => setSavedToast(false), 1500);
   };
 
   return (
@@ -150,10 +154,19 @@ export function PlannerScreen({ profile }: Props) {
 
       {/* Day-by-Day Cutdown Plan to Quit Day */}
       <section className="organic-card rounded-[28px] p-5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setShowCutdown((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-left tap-scale"
+        >
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5a7068] dark:text-[#9cb2a9]">
-              Daily Cutdown Plan
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5a7068] dark:text-[#9cb2a9] flex items-center gap-2">
+              <span>Daily Cutdown Plan</span>
+              {savedToast && (
+                <span className="rounded-full bg-[#446353] text-[#fdfaf4] px-2 py-0.5 text-[10px] font-bold">
+                  Saved
+                </span>
+              )}
             </div>
             <div className="text-sm font-bold mt-0.5">
               {daysUntilQuit > 0
@@ -161,12 +174,16 @@ export function PlannerScreen({ profile }: Props) {
                 : 'Quit Day reached · 0 cigarettes/day'}
             </div>
           </div>
-          <span className="rounded-full bg-[#e5eee6] dark:bg-[#1f3026] text-[#446353] dark:text-[#9fc5b5] px-2.5 py-1 text-[11px] font-bold shrink-0">
-            Start: {profile.cigarettesPerDay}/day
-          </span>
-        </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="rounded-full bg-[#e5eee6] dark:bg-[#1f3026] text-[#446353] dark:text-[#9fc5b5] px-2.5 py-1 text-[11px] font-bold">
+              Start: {profile.cigarettesPerDay}/day
+            </span>
+            <span className="text-xs font-semibold opacity-70">{showCutdown ? 'Hide' : 'Show'}</span>
+          </div>
+        </button>
 
-        <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
+        {showCutdown && (
+          <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
           {dailyCutdown.map((d) => (
             <div
               key={d.date}
@@ -220,7 +237,8 @@ export function PlannerScreen({ profile }: Props) {
               </div>
             </div>
           ))}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* Smart Trigger Suggestions */}

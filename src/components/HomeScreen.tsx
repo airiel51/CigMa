@@ -3,7 +3,7 @@ import { Bookmark, Check, ChevronDown, ChevronRight, Clock, Heart, Minus, Plus, 
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type DailyLog, type MoodCheckin, type PlanPhase, type PlannerTask, type UserProfile } from '../db';
 import { calculateQuitStats } from '../lib/stats';
-import { getTodayPhase, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
+import { generateDailyCutdownPlan, getTodayPhase, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
 import { getTimeOfDay, type Tip } from '../lib/tipEngine';
 import { encryptText } from '../lib/crypto';
 import { en } from '../i18n/en';
@@ -66,7 +66,13 @@ export function HomeScreen({
   }, []);
 
   const todayPhase = getTodayPhase(phases, today);
-  const dailyLimit = todayPhase?.dailyCigaretteLimit ?? 0;
+  const todayCutdown = generateDailyCutdownPlan(
+    profile.quitDate,
+    profile.cigarettesPerDay,
+    now,
+    profile.customDailyLimits
+  ).find((d) => d.isToday);
+  const dailyLimit = todayCutdown ? todayCutdown.limit : (todayPhase?.dailyCigaretteLimit ?? 0);
   const usedToday = todayLog?.count ?? 0;
   const remainingQuota = Math.max(0, dailyLimit - usedToday);
   const overLimit = usedToday > dailyLimit;
