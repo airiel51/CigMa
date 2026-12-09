@@ -103,6 +103,71 @@ export function getTodayPhase(phases: PlanPhase[], todayStr = new Date().toISOSt
   return phases[phases.length - 1];
 }
 
+export interface DailyCutdownDay {
+  dayNumber: number;
+  date: string;
+  limit: number;
+  cutFromBaseline: number;
+  cutFromYesterday: number;
+  isQuitDay: boolean;
+  isToday: boolean;
+}
+
+/**
+ * Generates a day-by-day linear cutdown schedule from startDate to quitDateIso (0 on Quit Day).
+ */
+export function generateDailyCutdownPlan(
+  quitDateIso: string,
+  cigsPerDay: number,
+  startDate = new Date(),
+  customLimits?: Record<string, number>
+): DailyCutdownDay[] {
+  const baseline = Math.max(0, Math.round(cigsPerDay));
+  const todayStr = startDate.toISOString().slice(0, 10);
+  const start = new Date(todayStr + 'T00:00:00Z');
+  const quitStr = quitDateIso.slice(0, 10);
+  const quit = new Date(quitStr + 'T00:00:00Z');
+  const totalDays = Math.max(0, Math.round((quit.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
+
+  if (totalDays === 0) {
+    const limit = customLimits?.[quitStr] ?? 0;
+    return [
+      {
+        dayNumber: 1,
+        date: quitStr,
+        limit,
+        cutFromBaseline: Math.max(0, baseline - limit),
+        cutFromYesterday: Math.max(0, baseline - limit),
+        isQuitDay: true,
+        isToday: quitStr === todayStr
+      }
+    ];
+  }
+
+  const days: DailyCutdownDay[] = [];
+  let prevLimit = baseline;
+  for (let d = 0; d <= totalDays; d++) {
+    const dt = new Date(start);
+    dt.setUTCDate(dt.getUTCDate() + d);
+    const date = dt.toISOString().slice(0, 10);
+    const isQuitDay = d === totalDays;
+    const defaultLimit = isQuitDay ? 0 : Math.max(0, Math.round((baseline * (totalDays - d)) / totalDays));
+    const limit = customLimits?.[date] !== undefined ? Math.max(0, Math.round(customLimits[date])) : defaultLimit;
+    const cutFromYesterday = Math.max(0, prevLimit - limit);
+    days.push({
+      dayNumber: d + 1,
+      date,
+      limit,
+      cutFromBaseline: Math.max(0, baseline - limit),
+      cutFromYesterday,
+      isQuitDay,
+      isToday: date === todayStr
+    });
+    prevLimit = limit;
+  }
+  return days;
+}
+
 export const TRIGGER_SUGGESTIONS: Record<TriggerType, { timeSlot: PlannerTask['timeSlot']; timeLabel: string; title: string }> = {
   coffee: { timeSlot: 'morning', timeLabel: '08:00', title: '5-minute walk or stretch after coffee' },
   stress: { timeSlot: 'midday', timeLabel: '12:30', title: '3 slow box-breathing rounds when tension rises' },

@@ -110,6 +110,8 @@ const server = http.createServer(async (req, res) => {
           moneySaved: 0,
           currency: 'RM',
           cigarettesAvoided: 0,
+          todayLimit: 0,
+          daysUntilQuit: 0,
           nextMilestone: '24 Hours Free',
           updatedAt: new Date().toISOString()
         };
@@ -125,12 +127,19 @@ const server = http.createServer(async (req, res) => {
           moneySaved: Math.max(0, Math.min(1_000_000, Number(body.moneySaved || 0))),
           currency: String(body.currency || 'RM').slice(0, 4),
           cigarettesAvoided: Math.max(0, Math.min(10_000_000, Number(body.cigarettesAvoided || 0))),
+          todayLimit: Math.max(0, Math.min(200, Number(body.todayLimit ?? 0))),
+          daysUntilQuit: Math.max(0, Math.min(3650, Number(body.daysUntilQuit ?? 0))),
           nextMilestone: String(body.nextMilestone || '24 Hours Free').slice(0, 60),
           updatedAt: new Date().toISOString()
         };
         statsStore.set(token, record);
         return sendJson(req, res, 200, { ok: true, ...record });
       }
+    }
+
+    // Expose VAPID public key for browser PushManager.subscribe
+    if (url.pathname === '/api/push/vapid-public-key' && req.method === 'GET') {
+      return sendJson(req, res, 200, { publicKey: VAPID_PUBLIC });
     }
 
     // Web Push subscription
@@ -144,6 +153,22 @@ const server = http.createServer(async (req, res) => {
       }
       pushSubscriptions.add(JSON.stringify({ endpoint: sub.endpoint, keys: sub.keys }));
       return sendJson(req, res, 201, { ok: true });
+    }
+
+    // Send a single test push to the caller's own subscription
+    if (url.pathname === '/api/push/test' && req.method === 'POST') {
+      if (!VAPID_PUBLIC || !VAPID_PRIVATE) {
+        return sendJson(req, res, 400, { error: 'VAPID keys not configured on server' });
+      }
+      const { subscription, title = 'CigMa Daily Plan', body = 'Your iPhone notifications are active.' } = await readJson(req);
+      if (typeof subscription?.endpoint !== 'string' || !subscription.endpoint.startsWith('https://')) {
+        return sendJson(req, res, 400, { error: 'Invalid HTTPS push subscription' });
+      }
+      await webpush.sendNotification(
+        { endpoint: subscription.endpoint, keys: subscription.keys },
+        JSON.stringify({ title: String(title).slice(0, 100), body: String(body).slice(0, 240), url: './' })
+      );
+      return sendJson(req, res, 200, { ok: true });
     }
 
     // Trigger morning push notification (protected by admin secret)

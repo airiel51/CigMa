@@ -15,6 +15,8 @@ async function loadStats() {
       moneySaved: 0,
       currency: "RM",
       cigarettesAvoided: 0,
+      todayLimit: 0,
+      daysUntilQuit: 0,
       nextMilestone: "24 Hours Free"
     };
   }
@@ -29,23 +31,28 @@ grad.colors = [new Color("#dcebe4"), new Color("#e6eef0")];
 widget.backgroundGradient = grad;
 widget.setPadding(14, 14, 14, 14);
 
-const title = widget.addText("CIGMA · SMOKE-FREE");
+const isTapering = Number(data.daysUntilQuit || 0) > 0;
+const title = widget.addText(isTapering ? "CIGMA · TODAY'S CAP" : "CIGMA · SMOKE-FREE");
 title.font = Font.boldSystemFont(10);
 title.textColor = new Color("#4f7766");
 
 widget.addSpacer(4);
 
-const days = widget.addText(`${data.daysSmokeFree} days`);
-days.font = Font.heavyRoundedSystemFont(28);
-days.textColor = new Color("#24302b");
+const headline = widget.addText(isTapering ? `Max ${data.todayLimit} cigs` : `${data.daysSmokeFree} days`);
+headline.font = Font.heavyRoundedSystemFont(26);
+headline.textColor = new Color("#24302b");
 
 widget.addSpacer(6);
 
-const saved = widget.addText(`Saved ${data.currency}${Number(data.moneySaved).toFixed(2)}`);
-saved.font = Font.semiboldSystemFont(13);
-saved.textColor = new Color("#3c5249");
+const sub = widget.addText(
+  isTapering
+    ? `${data.daysUntilQuit}d to Quit Day`
+    : `Saved ${data.currency}${Number(data.moneySaved).toFixed(2)}`
+);
+sub.font = Font.semiboldSystemFont(13);
+sub.textColor = new Color("#3c5249");
 
-const next = widget.addText(`Next: ${data.nextMilestone}`);
+const next = widget.addText(isTapering ? "Tap to open planner" : `Next: ${data.nextMilestone}`);
 next.font = Font.systemFont(11);
 next.textColor = new Color("#5a7068");
 

@@ -1,6 +1,6 @@
 ﻿import { describe, expect, it } from 'vitest';
 import { TIPS_LIBRARY, pickNextTip } from '../tipEngine';
-import { generateDailyTasks, generateQuitPlan } from '../planGenerator';
+import { generateDailyCutdownPlan, generateDailyTasks, generateQuitPlan } from '../planGenerator';
 import { calculateQuitStats } from '../stats';
 import type { UserProfile } from '../../db';
 
@@ -45,6 +45,19 @@ describe('CigMa core logic', () => {
 
     const tasks = generateDailyTasks('2026-12-08', ['coffee', 'stress']);
     expect(tasks.length).toBe(4); // morning + 2 triggers + evening
+  });
+
+  it('generates day-by-day cutdown plan reaching 0 on Quit Day', () => {
+    const start = new Date('2026-12-01T00:00:00.000Z');
+    const days = generateDailyCutdownPlan('2026-12-11T00:00:00.000Z', 10, start);
+    expect(days.length).toBe(11);
+    expect(days[0]).toMatchObject({ dayNumber: 1, date: '2026-12-01', limit: 10, isToday: true, isQuitDay: false });
+    expect(days[5]).toMatchObject({ dayNumber: 6, limit: 5, cutFromBaseline: 5, cutFromYesterday: 1 });
+    expect(days[10]).toMatchObject({ dayNumber: 11, date: '2026-12-11', limit: 0, isQuitDay: true });
+
+    const sameDay = generateDailyCutdownPlan('2026-12-01T00:00:00.000Z', 10, start);
+    expect(sameDay.length).toBe(1);
+    expect(sameDay[0]).toMatchObject({ limit: 0, isQuitDay: true, isToday: true });
   });
 
   it('calculates smoke-free stats accurately', () => {

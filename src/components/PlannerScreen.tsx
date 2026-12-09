@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Flame, Plus, Trash2 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type NrtLog, type PlannerTask, type UserProfile } from '../db';
-import { generateDailyTasks, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
+import { generateDailyCutdownPlan, generateDailyTasks, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
 import { updateAppBadge } from '../lib/stats';
 
 const EMPTY_NRT: NrtLog[] = [];
@@ -89,6 +89,22 @@ export function PlannerScreen({ profile }: Props) {
   const circumference = 2 * Math.PI * radius;
   const strokeOffset = circumference - (pct / 100) * circumference;
 
+  const dailyCutdown = generateDailyCutdownPlan(
+    profile.quitDate,
+    profile.cigarettesPerDay,
+    new Date(),
+    profile.customDailyLimits
+  );
+  const daysUntilQuit = Math.max(0, dailyCutdown.length - 1);
+  const avgCutPerDay = daysUntilQuit > 0 ? (profile.cigarettesPerDay / daysUntilQuit).toFixed(1) : String(profile.cigarettesPerDay);
+
+  const updateDayLimit = async (date: string, nextLimit: number) => {
+    const clamped = Math.max(0, Math.min(200, Math.round(nextLimit)));
+    await db.profile.update('me', {
+      customDailyLimits: { ...(profile.customDailyLimits ?? {}), [date]: clamped }
+    });
+  };
+
   return (
     <div className="space-y-5 pb-6">
       <header className="pt-2 flex items-center justify-between">
@@ -130,6 +146,81 @@ export function PlannerScreen({ profile }: Props) {
           alt="Hand-drawn open journal with botanical sprig"
           className="w-20 h-14 object-contain handdrawn-img shrink-0"
         />
+      </section>
+
+      {/* Day-by-Day Cutdown Plan to Quit Day */}
+      <section className="organic-card rounded-[28px] p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5a7068] dark:text-[#9cb2a9]">
+              Daily Cutdown Plan
+            </div>
+            <div className="text-sm font-bold mt-0.5">
+              {daysUntilQuit > 0
+                ? `Cut ~${avgCutPerDay} cigs/day · ${daysUntilQuit}d to Quit Day`
+                : 'Quit Day reached · 0 cigarettes/day'}
+            </div>
+          </div>
+          <span className="rounded-full bg-[#e5eee6] dark:bg-[#1f3026] text-[#446353] dark:text-[#9fc5b5] px-2.5 py-1 text-[11px] font-bold shrink-0">
+            Start: {profile.cigarettesPerDay}/day
+          </span>
+        </div>
+
+        <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
+          {dailyCutdown.map((d) => (
+            <div
+              key={d.date}
+              className={`rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs ${
+                d.isQuitDay
+                  ? 'bg-[#446353] text-[#fdfaf4] font-bold'
+                  : d.isToday
+                    ? 'bg-[#e5eee6] dark:bg-[#1f3026] border border-[#446353]/35 font-semibold'
+                    : 'bg-[#f6f4ef] dark:bg-[#141b19]'
+              }`}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="tabular-nums opacity-75">Day {d.dayNumber}</span>
+                <span className="tabular-nums font-semibold">{d.date}</span>
+                {d.isToday && !d.isQuitDay && (
+                  <span className="rounded-full bg-[#446353] text-[#fdfaf4] px-2 py-0.5 text-[10px]">Today</span>
+                )}
+                {d.isQuitDay && (
+                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">Quit Day</span>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0 tabular-nums">
+                {d.cutFromYesterday > 0 && (
+                  <span className={d.isQuitDay ? 'text-white/85' : 'text-[#446353] dark:text-[#9fc5b5]'}>
+                    -{d.cutFromYesterday}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => updateDayLimit(d.date, d.limit - 1)}
+                  aria-label={`Decrease limit for ${d.date}`}
+                  className={`w-6 h-6 rounded-full flex items-center justify-center font-bold tap-scale ${
+                    d.isQuitDay ? 'bg-white/20 text-white' : 'bg-black/8 dark:bg-white/10'
+                  }`}
+                >
+                  -
+                </button>
+                <span className="font-bold min-w-[3.5rem] text-center">
+                  {d.limit === 0 ? '0 cigs' : `${d.limit} cigs`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => updateDayLimit(d.date, d.limit + 1)}
+                  aria-label={`Increase limit for ${d.date}`}
+                  className={`w-6 h-6 rounded-full flex items-center justify-center font-bold tap-scale ${
+                    d.isQuitDay ? 'bg-white/20 text-white' : 'bg-black/8 dark:bg-white/10'
+                  }`}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Smart Trigger Suggestions */}

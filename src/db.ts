@@ -23,6 +23,7 @@ export interface UserProfile {
   createdAt: string;
   goalTitle?: string;
   goalAmountRm?: number;
+  customDailyLimits?: Record<string, number>;
 }
 
 export interface PlanPhase {
