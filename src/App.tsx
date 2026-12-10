@@ -1,9 +1,17 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CalendarCheck2, Home, TrendingUp, User } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import { getQuitStage } from './lib/planGenerator';
+import { supabase } from './lib/supabase';
 import { createInitialTipState, getTimeOfDay, getTipById, pickNextTip } from './lib/tipEngine';
+import {
+  applyRemoteWidgetRow,
+  buildWidgetSnapshot,
+  reconcileAccountWidgetState,
+  subscribeToAccountWidgetRealtime,
+  syncWidgetSnapshot
+} from './lib/widgetSync';
 import { Onboarding } from './components/Onboarding';
 import { HomeScreen } from './components/HomeScreen';
 import { PlannerScreen } from './components/PlannerScreen';
@@ -33,7 +41,11 @@ function resolveInitialTab(): Tab {
 export function App() {
   const [tab, setTab] = useState<Tab>(resolveInitialTab);
   const [openSmokeLog, setOpenSmokeLog] = useState<boolean>(hasWidgetLogIntent);
+  const [authUserId, setAuthUserId] = useState<string | null>(null);
+  const lastSyncedSigRef = useRef<string>('');
+  const today = new Date().toISOString().slice(0, 10);
   const profile = useLiveQuery(() => db.profile.get('me'), [], 'loading' as const);
+  const todayLog = useLiveQuery(() => db.dailyLogs.get(today), [today]);
   const tipState = useLiveQuery(() => db.tipsState.get('state'), []);
 
   // Apply light/dark theme
@@ -90,6 +102,46 @@ export function App() {
       window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
     }
   }, []);
+
+  // Track signed-in Supabase account for realtime widget sync
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    supabase.auth.getUser().then(({ data }) => {
+      if (active) setAuthUserId(data.user?.id ?? null);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthUserId(session?.user?.id ?? null);
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const loadedProfile = profile && profile !== 'loading' ? profile : null;
+
+  // Reconcile account stats_token & subscribe to Supabase Realtime updates
+  useEffect(() => {
+    if (!authUserId || !onboardingDone || !loadedProfile) return;
+    void reconcileAccountWidgetState(loadedProfile);
+    return subscribeToAccountWidgetRealtime(authUserId, (row) => {
+      void applyRemoteWidgetRow(row, loadedProfile);
+    });
+  }, [authUserId, onboardingDone, loadedProfile?.statsToken]);
+
+  // Auto-push widget snapshot whenever profile or today's smoke log changes
+  useEffect(() => {
+    if (!authUserId || !onboardingDone || !loadedProfile) return;
+    const snap = buildWidgetSnapshot(loadedProfile, todayLog);
+    const sig = JSON.stringify({ token: loadedProfile.statsToken, ...snap });
+    if (sig === lastSyncedSigRef.current) return;
+    const timer = setTimeout(() => {
+      lastSyncedSigRef.current = sig;
+      void syncWidgetSnapshot(loadedProfile, todayLog);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [authUserId, onboardingDone, loadedProfile, todayLog]);
 
   if (profile === 'loading') {
     return <div className="min-h-dvh calm-gradient" />;

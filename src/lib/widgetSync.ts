@@ -1,4 +1,4 @@
-import type { DailyLog, UserProfile } from '../db';
+import { db, type DailyLog, type UserProfile } from '../db';
 import { generateDailyCutdownPlan } from './planGenerator';
 import { calculateQuitStats } from './stats';
 import { isSupabaseConfigured, supabase } from './supabase';
@@ -19,6 +19,13 @@ export interface WidgetSyncResult {
   ok: boolean;
   target: 'supabase' | 'server' | 'none';
   message: string;
+}
+
+export interface RemoteWidgetRow {
+  stats_token: string;
+  log_date: string;
+  smoked_today: number;
+  updated_at: string;
 }
 
 export function buildWidgetSnapshot(
@@ -52,6 +59,102 @@ export function buildWidgetSnapshot(
     cigarettesAvoided: stats.cigarettesAvoided,
     daysUntilQuit,
     nextMilestone: stats.nextMilestone.label
+  };
+}
+
+export async function applyRemoteWidgetRow(
+  row: RemoteWidgetRow,
+  localProfile?: UserProfile
+): Promise<void> {
+  if (localProfile && row.stats_token && row.stats_token !== localProfile.statsToken) {
+    await db.profile.update('me', { statsToken: row.stats_token });
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  if (row.log_date !== today) return;
+
+  const localLog = await db.dailyLogs.get(today);
+  const remoteTime = Date.parse(row.updated_at || '');
+  const localTime = localLog ? Date.parse(localLog.updatedAt || '') : 0;
+
+  if (!localLog || (Number.isFinite(remoteTime) && remoteTime > localTime)) {
+    const count = Math.max(0, Math.min(200, Math.floor(Number(row.smoked_today || 0))));
+    await db.dailyLogs.put({
+      date: today,
+      smoked: count > 0,
+      count,
+      updatedAt: row.updated_at || new Date().toISOString()
+    });
+  }
+}
+
+export async function reconcileAccountWidgetState(profile: UserProfile): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data: userData } = await supabase.auth.getUser();
+    const userId = userData.user?.id;
+    if (!userId) return null;
+
+    const { data: remoteSnap } = await supabase
+      .from('widget_snapshots')
+      .select('stats_token, log_date, smoked_today, updated_at')
+      .eq('user_id', userId)
+      .maybeSingle<RemoteWidgetRow>();
+
+    if (remoteSnap) {
+      await applyRemoteWidgetRow(remoteSnap, profile);
+      return userId;
+    }
+
+    // No snapshot yet; check if profile already has a canonical stats_token
+    const { data: remoteProfile } = await supabase
+      .from('profiles')
+      .select('stats_token')
+      .eq('user_id', userId)
+      .maybeSingle<{ stats_token: string }>();
+
+    if (remoteProfile?.stats_token && remoteProfile.stats_token !== profile.statsToken) {
+      await db.profile.update('me', { statsToken: remoteProfile.stats_token });
+    }
+
+    return userId;
+  } catch {
+    return null;
+  }
+}
+
+export function subscribeToAccountWidgetRealtime(
+  userId: string,
+  onRemoteRow: (row: RemoteWidgetRow) => void
+): () => void {
+  if (!supabase) return () => {};
+
+  const channel = supabase
+    .channel(`widget_snapshots:${userId}`)
+    .on(
+      'postgres_changes',
+      {
+        event: '*',
+        schema: 'public',
+        table: 'widget_snapshots',
+        filter: `user_id=eq.${userId}`
+      },
+      (payload) => {
+        const next = payload.new as Partial<RemoteWidgetRow> | undefined;
+        if (next && typeof next.log_date === 'string') {
+          onRemoteRow({
+            stats_token: String(next.stats_token || ''),
+            log_date: next.log_date,
+            smoked_today: Number(next.smoked_today || 0),
+            updated_at: String(next.updated_at || new Date().toISOString())
+          });
+        }
+      }
+    )
+    .subscribe();
+
+  return () => {
+    void supabase?.removeChannel(channel);
   };
 }
 
@@ -137,7 +240,7 @@ export function buildScriptableWidgetCode(params: {
   const fallbackStatsUrl = params.fallbackStatsUrl || '';
 
   return `// CigMa iOS Home Screen Widget for Scriptable (https://scriptable.app)
-// Shows how much you smoked today. Tap the widget to open CigMa dashboard and log.
+// Bound to your CigMa account via Supabase. Tap the widget to open the dashboard and log.
 
 const SUPABASE_URL = ${JSON.stringify(supabaseUrl)};
 const SUPABASE_ANON_KEY = ${JSON.stringify(supabaseAnonKey)};
@@ -147,6 +250,15 @@ const FALLBACK_STATS_URL = ${JSON.stringify(fallbackStatsUrl)};
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function formatSyncTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return \` · \${hh}:\${mm}\`;
 }
 
 async function loadStats() {
@@ -159,7 +271,8 @@ async function loadStats() {
     currency: "RM",
     cigarettesAvoided: 0,
     daysUntilQuit: 0,
-    nextMilestone: "24 Hours Free"
+    nextMilestone: "24 Hours Free",
+    updatedAt: ""
   };
 
   try {
@@ -168,6 +281,7 @@ async function loadStats() {
       req.method = "POST";
       req.headers = {
         "Content-Type": "application/json",
+        "Cache-Control": "no-cache",
         apikey: SUPABASE_ANON_KEY,
         Authorization: \`Bearer \${SUPABASE_ANON_KEY}\`
       };
@@ -181,6 +295,7 @@ async function loadStats() {
 
     if (FALLBACK_STATS_URL) {
       const req = new Request(FALLBACK_STATS_URL);
+      req.headers = { "Cache-Control": "no-cache" };
       req.timeoutInterval = 10;
       const json = await req.loadJSON();
       if (json && typeof json === "object") {
@@ -202,6 +317,8 @@ const remaining = Math.max(0, todayLimit - smokedToday);
 
 const widget = new ListWidget();
 widget.url = APP_URL;
+// Request iOS WidgetKit to refresh as soon as allowed (~5-15 min)
+widget.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);
 
 const grad = new LinearGradient();
 grad.locations = [0, 1];
@@ -251,7 +368,7 @@ sub.textColor = overLimit
 
 widget.addSpacer();
 
-const footer = widget.addText("Tap to log →");
+const footer = widget.addText(\`Tap to log\${formatSyncTime(data.updatedAt) || " →"}\`);
 footer.font = Font.mediumSystemFont(11);
 footer.textColor = Color.dynamic(new Color("#446353"), new Color("#8eb4a0"));
 

@@ -138,3 +138,6 @@ grant select, insert, update, delete on public.profiles to authenticated;
 grant select, insert, update, delete on public.checkins to authenticated;
 grant select, insert, update, delete on public.craving_logs to authenticated;
 grant select, insert, update, delete on public.widget_snapshots to authenticated;
+
+-- Enable Realtime broadcasts for account-wide widget snapshot sync
+alter publication supabase_realtime add table public.widget_snapshots;

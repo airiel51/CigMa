@@ -1,6 +1,6 @@
 ﻿// CigMa iOS Home Screen Widget for Scriptable (https://scriptable.app)
-// Tip: In CigMa -> Profile -> iPhone Home Screen Widget, tap "Copy Widget Script"
-// to get this file pre-filled with your personal Supabase config & stats token.
+// Tip: In CigMa -> Profile -> iPhone Home Screen Widget, tap "Copy Script"
+// to get this file pre-filled with your personal Supabase config & account token.
 
 const SUPABASE_URL = "https://your-project-ref.supabase.co";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
@@ -10,6 +10,15 @@ const FALLBACK_STATS_URL = "";
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function formatSyncTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return ` · ${hh}:${mm}`;
 }
 
 async function loadStats() {
@@ -22,7 +31,8 @@ async function loadStats() {
     currency: "RM",
     cigarettesAvoided: 0,
     daysUntilQuit: 0,
-    nextMilestone: "24 Hours Free"
+    nextMilestone: "24 Hours Free",
+    updatedAt: ""
   };
 
   try {
@@ -31,6 +41,7 @@ async function loadStats() {
       req.method = "POST";
       req.headers = {
         "Content-Type": "application/json",
+        "Cache-Control": "no-cache",
         apikey: SUPABASE_ANON_KEY,
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`
       };
@@ -44,6 +55,7 @@ async function loadStats() {
 
     if (FALLBACK_STATS_URL) {
       const req = new Request(FALLBACK_STATS_URL);
+      req.headers = { "Cache-Control": "no-cache" };
       req.timeoutInterval = 10;
       const json = await req.loadJSON();
       if (json && typeof json === "object") {
@@ -65,6 +77,8 @@ const remaining = Math.max(0, todayLimit - smokedToday);
 
 const widget = new ListWidget();
 widget.url = APP_URL;
+// Request iOS WidgetKit to refresh as soon as allowed (~5-15 min)
+widget.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);
 
 const grad = new LinearGradient();
 grad.locations = [0, 1];
@@ -114,7 +128,7 @@ sub.textColor = overLimit
 
 widget.addSpacer();
 
-const footer = widget.addText("Tap to log →");
+const footer = widget.addText(`Tap to log${formatSyncTime(data.updatedAt) || " →"}`);
 footer.font = Font.mediumSystemFont(11);
 footer.textColor = Color.dynamic(new Color("#446353"), new Color("#8eb4a0"));
 
