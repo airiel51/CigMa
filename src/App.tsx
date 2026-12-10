@@ -82,6 +82,15 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [onboardingDone, rotateTip]);
 
+  const consumeSmokeLogIntent = useCallback(() => {
+    setOpenSmokeLog(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('log')) {
+      url.searchParams.delete('log');
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }, []);
+
   if (profile === 'loading') {
     return <div className="min-h-dvh calm-gradient" />;
   }
@@ -118,15 +127,6 @@ export function App() {
       />
     );
   }
-
-  const consumeSmokeLogIntent = useCallback(() => {
-    setOpenSmokeLog(false);
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('log')) {
-      url.searchParams.delete('log');
-      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-    }
-  }, []);
 
   const navItems: { id: Exclude<Tab, 'sos' | 'auth' | 'companion'>; label: string; Icon: typeof Home }[] = [
     { id: 'home', label: en.tabs.home, Icon: Home },
