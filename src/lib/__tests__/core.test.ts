@@ -2,6 +2,7 @@
 import { TIPS_LIBRARY, pickNextTip } from '../tipEngine';
 import { generateDailyCutdownPlan, generateDailyTasks, generateQuitPlan } from '../planGenerator';
 import { calculateQuitStats } from '../stats';
+import { buildScriptableWidgetCode, buildWidgetSnapshot, getDashboardLogUrl } from '../widgetSync';
 import type { UserProfile } from '../../db';
 
 describe('CigMa core logic', () => {
@@ -83,5 +84,56 @@ describe('CigMa core logic', () => {
     expect(stats.cigarettesAvoided).toBe(140);
     expect(stats.moneySaved).toBe(70);
     expect(stats.nextMilestone.label).toBe('1 Month Free');
+  });
+
+  it('builds widget snapshot with today smoked count and deep-link script', () => {
+    const profile: UserProfile = {
+      id: 'me',
+      name: 'Airiel',
+      cigarettesPerDay: 10,
+      yearsSmoked: 4,
+      pricePerPack: 18,
+      cigarettesPerPack: 20,
+      currency: 'RM',
+      triggers: ['stress'],
+      whyQuitting: 'Health',
+      approach: 'gradual',
+      quitDate: '2026-12-20T00:00:00.000Z',
+      theme: 'system',
+      statsToken: '0123456789abcdef0123456789abcdef',
+      onboardingComplete: true,
+      createdAt: '2026-12-01T00:00:00.000Z'
+    };
+
+    const now = new Date('2026-12-10T10:00:00.000Z');
+    const snap = buildWidgetSnapshot(
+      profile,
+      { date: '2026-12-10', smoked: true, count: 3, updatedAt: now.toISOString() },
+      now
+    );
+    expect(snap.logDate).toBe('2026-12-10');
+    expect(snap.smokedToday).toBe(3);
+    expect(snap.todayLimit).toBe(10);
+
+    // Ignores yesterday's log
+    const stale = buildWidgetSnapshot(
+      profile,
+      { date: '2026-12-09', smoked: true, count: 5, updatedAt: now.toISOString() },
+      now
+    );
+    expect(stale.smokedToday).toBe(0);
+
+    const url = getDashboardLogUrl('https://airiel51.github.io', '/CigMa/');
+    expect(url).toBe('https://airiel51.github.io/CigMa/?log=today');
+
+    const code = buildScriptableWidgetCode({
+      supabaseUrl: 'https://example.supabase.co',
+      supabaseAnonKey: 'anon_key',
+      statsToken: profile.statsToken,
+      appUrl: url
+    });
+    expect(code).toContain('widget.url = APP_URL;');
+    expect(code).toContain('https://airiel51.github.io/CigMa/?log=today');
+    expect(code).toContain('rpc/get_widget_stats');
   });
 });

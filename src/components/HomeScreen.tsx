@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Check, ChevronDown, ChevronRight, Clock, Heart, Minus, Plus, Share2, Wind } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type DailyLog, type MoodCheckin, type PlanPhase, type PlannerTask, type UserProfile } from '../db';
@@ -6,6 +6,7 @@ import { calculateQuitStats } from '../lib/stats';
 import { generateDailyCutdownPlan, getTodayPhase, TRIGGER_SUGGESTIONS } from '../lib/planGenerator';
 import { getTimeOfDay, type Tip } from '../lib/tipEngine';
 import { encryptText } from '../lib/crypto';
+import { syncWidgetSnapshot } from '../lib/widgetSync';
 import { en } from '../i18n/en';
 
 const EMPTY_TASKS: PlannerTask[] = [];
@@ -20,6 +21,8 @@ interface Props {
   onToggleSaved: (id: string) => void;
   onOpenSos: () => void;
   onOpenPlanner: () => void;
+  autoOpenSmokeLog?: boolean;
+  onConsumedAutoOpenSmokeLog?: () => void;
 }
 
 const MOODS: { id: MoodCheckin['mood']; emoji: string; label: string }[] = [
@@ -39,7 +42,9 @@ export function HomeScreen({
   onToggleFavorite,
   onToggleSaved,
   onOpenSos,
-  onOpenPlanner
+  onOpenPlanner,
+  autoOpenSmokeLog = false,
+  onConsumedAutoOpenSmokeLog
 }: Props) {
   const [now, setNow] = useState(() => new Date());
   const [checkinOpen, setCheckinOpen] = useState(false);
@@ -50,12 +55,28 @@ export function HomeScreen({
   const [smokedPickerOpen, setSmokedPickerOpen] = useState(false);
   const [smokedCount, setSmokedCount] = useState(1);
   const [delaySec, setDelaySec] = useState(0);
+  const [highlightSmokeLog, setHighlightSmokeLog] = useState(false);
+  const smokeLogRef = useRef<HTMLElement | null>(null);
 
   const today = new Date().toISOString().slice(0, 10);
   const tasks = useLiveQuery(() => db.tasks.where('date').equals(today).toArray(), [today], EMPTY_TASKS);
   const phases = useLiveQuery(() => db.planPhases.toArray(), [], EMPTY_PHASES);
-  const todayLog = useLiveQuery(() => db.dailyLogs.get(today), [today]);
+  const todayLogQuery = useLiveQuery(() => db.dailyLogs.get(today), [today], 'loading' as const);
+  const todayLog = todayLogQuery === 'loading' ? undefined : todayLogQuery;
   const completedCount = tasks.filter((t) => t.completed).length;
+
+  useEffect(() => {
+    if (!autoOpenSmokeLog || todayLogQuery === 'loading') return;
+    setSmokedCount(todayLog?.smoked ? todayLog.count : 1);
+    setSmokedPickerOpen(true);
+    setHighlightSmokeLog(true);
+    requestAnimationFrame(() => {
+      smokeLogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    onConsumedAutoOpenSmokeLog?.();
+    const timer = setTimeout(() => setHighlightSmokeLog(false), 1800);
+    return () => clearTimeout(timer);
+  }, [autoOpenSmokeLog, todayLogQuery, todayLog, onConsumedAutoOpenSmokeLog]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -100,6 +121,7 @@ export function HomeScreen({
     };
     await db.dailyLogs.put(entry);
     setSmokedPickerOpen(false);
+    void syncWidgetSnapshot(profile, entry);
   };
 
   const shareTip = async () => {
@@ -192,7 +214,12 @@ export function HomeScreen({
       </section>
 
       {/* Daily Strict Allowance + Smoke Check-In */}
-      <section className="organic-card rounded-[28px] p-5 space-y-3.5">
+      <section
+        ref={smokeLogRef}
+        className={`organic-card rounded-[28px] p-5 space-y-3.5 transition-shadow duration-500 ${
+          highlightSmokeLog ? 'ring-2 ring-[#446353] shadow-md' : ''
+        }`}
+      >
         <div className="flex items-center justify-between gap-2">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b8275] dark:text-[#9cb2a6]">

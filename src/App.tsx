@@ -16,7 +16,12 @@ import { en } from './i18n/en';
 
 type Tab = 'home' | 'planner' | 'companion' | 'progress' | 'profile' | 'sos' | 'auth';
 
+function hasWidgetLogIntent(): boolean {
+  return new URLSearchParams(window.location.search).get('log') === 'today';
+}
+
 function resolveInitialTab(): Tab {
+  if (hasWidgetLogIntent()) return 'home';
   const fromBody = document.body.dataset.initialTab;
   if (fromBody === 'sos' || fromBody === 'planner') return fromBody;
   const path = window.location.pathname.toLowerCase();
@@ -27,6 +32,7 @@ function resolveInitialTab(): Tab {
 
 export function App() {
   const [tab, setTab] = useState<Tab>(resolveInitialTab);
+  const [openSmokeLog, setOpenSmokeLog] = useState<boolean>(hasWidgetLogIntent);
   const profile = useLiveQuery(() => db.profile.get('me'), [], 'loading' as const);
   const tipState = useLiveQuery(() => db.tipsState.get('state'), []);
 
@@ -113,6 +119,15 @@ export function App() {
     );
   }
 
+  const consumeSmokeLogIntent = useCallback(() => {
+    setOpenSmokeLog(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('log')) {
+      url.searchParams.delete('log');
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }, []);
+
   const navItems: { id: Exclude<Tab, 'sos' | 'auth' | 'companion'>; label: string; Icon: typeof Home }[] = [
     { id: 'home', label: en.tabs.home, Icon: Home },
     { id: 'planner', label: en.tabs.planner, Icon: CalendarCheck2 },
@@ -133,6 +148,8 @@ export function App() {
             onToggleSaved={toggleSaved}
             onOpenSos={() => setTab('sos')}
             onOpenPlanner={() => setTab('planner')}
+            autoOpenSmokeLog={openSmokeLog}
+            onConsumedAutoOpenSmokeLog={consumeSmokeLogIntent}
           />
         )}
         {tab === 'planner' && <PlannerScreen profile={profile} />}

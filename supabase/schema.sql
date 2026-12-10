@@ -56,3 +56,85 @@ create policy "Users manage own checkins" on public.checkins
 create policy "Users manage own craving logs" on public.craving_logs
   for all using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+
+-- Read-only widget snapshot table (synced from app, read by Scriptable via get_widget_stats RPC)
+create table if not exists public.widget_snapshots (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  stats_token text not null unique check (char_length(stats_token) >= 16),
+  log_date text not null,
+  smoked_today integer not null default 0 check (smoked_today between 0 and 200),
+  today_limit integer not null default 0 check (today_limit between 0 and 200),
+  days_smoke_free integer not null default 0 check (days_smoke_free between 0 and 36500),
+  money_saved numeric(10, 2) not null default 0 check (money_saved >= 0),
+  currency text not null default 'RM',
+  cigarettes_avoided integer not null default 0 check (cigarettes_avoided >= 0),
+  days_until_quit integer not null default 0 check (days_until_quit >= 0),
+  next_milestone text not null default '24 Hours Free',
+  updated_at timestamptz not null default now()
+);
+
+alter table public.widget_snapshots enable row level security;
+
+create policy "Users select own widget snapshot" on public.widget_snapshots
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "Users insert own widget snapshot" on public.widget_snapshots
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users update own widget snapshot" on public.widget_snapshots
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users delete own widget snapshot" on public.widget_snapshots
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+create or replace function public.get_widget_stats(p_token text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_row public.widget_snapshots%rowtype;
+begin
+  if p_token is null or char_length(p_token) < 16 then
+    return null;
+  end if;
+
+  select * into v_row
+  from public.widget_snapshots
+  where stats_token = p_token
+  limit 1;
+
+  if not found then
+    return null;
+  end if;
+
+  return jsonb_build_object(
+    'logDate', v_row.log_date,
+    'smokedToday', v_row.smoked_today,
+    'todayLimit', v_row.today_limit,
+    'daysSmokeFree', v_row.days_smoke_free,
+    'moneySaved', v_row.money_saved,
+    'currency', v_row.currency,
+    'cigarettesAvoided', v_row.cigarettes_avoided,
+    'daysUntilQuit', v_row.days_until_quit,
+    'nextMilestone', v_row.next_milestone,
+    'updatedAt', v_row.updated_at
+  );
+end;
+$$;
+
+revoke all on function public.get_widget_stats(text) from public;
+grant execute on function public.get_widget_stats(text) to anon, authenticated;
+
+-- Explicit Data API grants (RLS still enforces per-user row isolation)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.checkins to authenticated;
+grant select, insert, update, delete on public.craving_logs to authenticated;
+grant select, insert, update, delete on public.widget_snapshots to authenticated;

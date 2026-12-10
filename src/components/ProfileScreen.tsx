@@ -2,8 +2,8 @@
 import { Bell, Cloud, Copy, Download, LogOut, Moon, Smartphone, Sun, Trash2, Upload } from 'lucide-react';
 import { db, deleteAllData, exportAllData, importAllData, requestPersistentStorage, type UserProfile } from '../db';
 import { generateDailyCutdownPlan } from '../lib/planGenerator';
-import { calculateQuitStats } from '../lib/stats';
 import { supabase, syncProfileToSupabase } from '../lib/supabase';
+import { buildScriptableWidgetCode, getDashboardLogUrl, syncWidgetSnapshot } from '../lib/widgetSync';
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -32,7 +32,14 @@ export function ProfileScreen({ profile, onOpenAuth }: Props) {
     supabase?.auth.getUser().then(({ data }) => setUserEmail(data.user?.email ?? null));
   }, []);
 
-  const statsUrl = `${window.location.origin}/api/stats/${profile.statsToken}`;
+  const dashboardLogUrl = getDashboardLogUrl(window.location.origin, import.meta.env.BASE_URL);
+  const widgetScript = buildScriptableWidgetCode({
+    supabaseUrl: import.meta.env.VITE_SUPABASE_URL as string | undefined,
+    supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined,
+    statsToken: profile.statsToken,
+    appUrl: dashboardLogUrl,
+    fallbackStatsUrl: `${window.location.origin}/api/stats/${profile.statsToken}`
+  });
 
   const setTheme = async (theme: UserProfile['theme']) => {
     await db.profile.update('me', { theme });
@@ -61,37 +68,20 @@ export function ProfileScreen({ profile, onOpenAuth }: Props) {
   };
 
   const syncStatsForWidget = async () => {
-    const stats = calculateQuitStats(profile);
-    const cutdown = generateDailyCutdownPlan(profile.quitDate, profile.cigarettesPerDay, new Date(), profile.customDailyLimits);
-    const todayLimit = cutdown[0]?.limit ?? 0;
-    const daysUntilQuit = Math.max(0, cutdown.length - 1);
-    try {
-      const res = await fetch(`/api/stats/${profile.statsToken}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          daysSmokeFree: stats.days,
-          moneySaved: stats.moneySaved,
-          currency: profile.currency,
-          cigarettesAvoided: stats.cigarettesAvoided,
-          todayLimit,
-          daysUntilQuit,
-          nextMilestone: stats.nextMilestone.label
-        })
-      });
-      setSyncMsg(res.ok ? 'Synced for iPhone Scriptable widget' : 'Backend offline (run npm run server)');
-    } catch {
-      setSyncMsg('Backend offline (run npm run server)');
-    }
+    const today = new Date().toISOString().slice(0, 10);
+    const todayLog = await db.dailyLogs.get(today);
+    const result = await syncWidgetSnapshot(profile, todayLog);
+    setSyncMsg(result.message);
   };
 
-  const copyStatsUrl = async () => {
+  const copyWidgetScript = async () => {
     try {
-      await navigator.clipboard.writeText(statsUrl);
+      await navigator.clipboard.writeText(widgetScript);
       setCopied(true);
+      setSyncMsg('Widget script copied — paste into Scriptable on iPhone');
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      setSyncMsg('Copy failed — select and copy the URL manually');
+      setSyncMsg('Copy failed — please allow clipboard access');
     }
   };
 
@@ -295,19 +285,19 @@ export function ProfileScreen({ profile, onOpenAuth }: Props) {
           </span>
         </div>
         <p className="text-xs text-[#5a7068] dark:text-[#9cb2a9]">
-          1. Install the free Scriptable app on iPhone. 2. Copy your Stats URL into scriptable/cigma-widget.js. 3. Add a Scriptable widget to your Home Screen.
+          1. Sign in above so today&rsquo;s smoke count syncs automatically. 2. Copy the pre-filled script into the iOS Scriptable app. 3. Add a Small Scriptable widget — tap it to open CigMa and log smokes.
         </p>
         <div className="rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] px-3 py-2 text-[11px] font-mono break-all select-all">
-          {statsUrl}
+          {dashboardLogUrl}
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
-            onClick={copyStatsUrl}
+            onClick={copyWidgetScript}
             className="rounded-2xl bg-[#f6f4ef] dark:bg-[#141b19] py-3 text-xs font-bold flex items-center justify-center gap-1.5 tap-scale"
           >
             <Copy className="w-4 h-4" />
-            {copied ? 'Copied' : 'Copy URL'}
+            {copied ? 'Copied' : 'Copy Script'}
           </button>
           <button
             type="button"

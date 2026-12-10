@@ -106,6 +106,8 @@ const server = http.createServer(async (req, res) => {
       const token = statsMatch[1];
       if (req.method === 'GET') {
         const data = statsStore.get(token) || {
+          logDate: new Date().toISOString().slice(0, 10),
+          smokedToday: 0,
           daysSmokeFree: 0,
           moneySaved: 0,
           currency: 'RM',
@@ -123,6 +125,10 @@ const server = http.createServer(async (req, res) => {
           return sendJson(req, res, 507, { error: 'Stats store capacity reached' });
         }
         const record = {
+          logDate: typeof body.logDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.logDate)
+            ? body.logDate
+            : new Date().toISOString().slice(0, 10),
+          smokedToday: Math.max(0, Math.min(200, Number(body.smokedToday ?? 0))),
           daysSmokeFree: Math.max(0, Math.min(36500, Number(body.daysSmokeFree || 0))),
           moneySaved: Math.max(0, Math.min(1_000_000, Number(body.moneySaved || 0))),
           currency: String(body.currency || 'RM').slice(0, 4),
