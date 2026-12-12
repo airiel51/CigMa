@@ -1,42 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
-import { Send, Volume2, VolumeX, AlertCircle } from 'lucide-react';
-import { db, type ChatMessage, type UserProfile } from '../db';
+import { AlertCircle, ArrowLeft, Send, Trash2, Volume2, VolumeX, Wind } from 'lucide-react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, type ChatMessage, type DailyLog, type UserProfile } from '../db';
+import { buildOfflineCoachReply, CRISIS_REGEX } from '../lib/cbtCoach';
+import { toLocalDateKey } from '../lib/dates';
+import { generateDailyCutdownPlan } from '../lib/planGenerator';
+import { calculateQuitStats } from '../lib/stats';
 import { en } from '../i18n/en';
+
+const EMPTY_LOGS: DailyLog[] = [];
+
+const DEFAULT_CHIPS = [
+  'Ride a craving',
+  'Play the tape forward',
+  'I slipped up',
+  'I feel stressed',
+  'Remind me why I started'
+];
 
 interface Props {
   profile: UserProfile;
+  onBack?: () => void;
+  onOpenSos?: () => void;
 }
 
-const CHIPS = ["I'm craving right now", 'I slipped up', 'I feel stressed', 'I need motivation'];
-const CRISIS_REGEX = /\b(suicide|kill myself|self[- ]?harm|end my life|want to die|hurt myself)\b/i;
-
-function localTherapistReply(text: string, profile: UserProfile): string {
-  if (CRISIS_REGEX.test(text)) {
-    return en.crisisBanner;
-  }
-  const lower = text.toLowerCase();
-  if (lower.includes('crav')) {
-    return `Take one slow breath, ${profile.name}. Cravings usually peak and fade within a few minutes. What happened right before this urge started?`;
-  }
-  if (lower.includes('slip') || lower.includes('smoked')) {
-    return `Thanks for being honest. A slip does not erase the smoke-free hours your body already banked. What triggered that moment, and what can you do in the next ten minutes?`;
-  }
-  if (lower.includes('stress') || lower.includes('anxious') || lower.includes('overwhelm')) {
-    return `It makes sense to want relief when stress builds up. Drop your shoulders and take one long exhale. What is weighing on you most right now?`;
-  }
-  if (lower.includes('motiv')) {
-    return `Your reason for quitting: "${profile.whyQuitting}". Focus on this next hour. What is one small thing that already feels better since you started?`;
-  }
-  return `I hear you, ${profile.name}. Quitting takes adjustment. Do you want to talk through what triggered this, or try a short breathing exercise?`;
-}
-
-export function CompanionScreen({ profile }: Props) {
+export function CompanionScreen({ profile, onBack, onOpenSos }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [followUps, setFollowUps] = useState<string[]>(DEFAULT_CHIPS);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [voiceOn, setVoiceOn] = useState(false);
   const [showCrisis, setShowCrisis] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  const today = toLocalDateKey();
+  const dailyLogs = useLiveQuery(() => db.dailyLogs.toArray(), [], EMPTY_LOGS);
+  const todayLog = useLiveQuery(() => db.dailyLogs.get(today), [today]);
 
   useEffect(() => {
     let active = true;
@@ -62,31 +61,66 @@ export function CompanionScreen({ profile }: Props) {
     if (!voiceOn || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 0.92;
+    utter.rate = 0.94;
     utter.pitch = 1.0;
     window.speechSynthesis.speak(utter);
+  };
+
+  const clearHistory = async () => {
+    if (!messages.length) return;
+    if (!window.confirm('Clear this conversation history?')) return;
+    await db.chatMessages.clear();
+    setMessages([]);
+    setFollowUps(DEFAULT_CHIPS);
+    setShowCrisis(false);
   };
 
   const sendMessage = async (rawText: string) => {
     const content = rawText.trim();
     if (!content || sending) return;
+
+    if (content.toLowerCase().includes('open sos') && onOpenSos) {
+      onOpenSos();
+      return;
+    }
+
     setInput('');
     setSending(true);
 
     try {
-      const isCrisis = CRISIS_REGEX.test(content);
-      if (isCrisis) setShowCrisis(true);
+      const now = new Date();
+      const stats = calculateQuitStats(profile, now, dailyLogs);
+      const cutdown = generateDailyCutdownPlan(
+        profile.quitDate,
+        profile.cigarettesPerDay,
+        now,
+        profile.customDailyLimits,
+        profile.approach
+      );
+      const dailyLimit = cutdown.find((d) => d.isToday)?.limit ?? 0;
+      const usedToday = todayLog?.smoked ? todayLog.count : 0;
 
-      const userMsg: ChatMessage = { role: 'user', content, createdAt: new Date().toISOString() };
+      const userMsg: ChatMessage = { role: 'user', content, createdAt: now.toISOString() };
       const userId = await db.chatMessages.add(userMsg);
-      setMessages((prev) => [...prev, { ...userMsg, id: userId }]);
+      const nextHistory = [...messages, { ...userMsg, id: userId }];
+      setMessages(nextHistory);
 
-      let reply = '';
+      const offline = buildOfflineCoachReply(content, {
+        profile,
+        stats,
+        history: nextHistory,
+        usedToday,
+        dailyLimit
+      });
+
+      let replyText = offline.text;
+      const isCrisis = CRISIS_REGEX.test(content) || offline.isCrisis;
       if (isCrisis) {
-        reply = en.crisisBanner;
+        setShowCrisis(true);
       } else {
+        // Attempt optional backend LLM proxy if reachable; fall back to offline CBT engine cleanly.
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 1500);
+        const timeoutId = setTimeout(() => controller.abort(), 1400);
         try {
           const res = await fetch('/api/chat', {
             method: 'POST',
@@ -94,86 +128,127 @@ export function CompanionScreen({ profile }: Props) {
             signal: controller.signal,
             body: JSON.stringify({
               message: content,
-              context: { name: profile.name, whyQuitting: profile.whyQuitting, approach: profile.approach }
+              context: {
+                name: profile.name,
+                whyQuitting: profile.whyQuitting,
+                approach: profile.approach
+              }
             })
           });
           if (res.ok) {
-            const data = await res.json();
-            reply = data.reply || localTherapistReply(content, profile);
-          } else {
-            reply = localTherapistReply(content, profile);
+            const data = (await res.json()) as { reply?: string };
+            if (data.reply) replyText = data.reply;
           }
         } catch {
-          reply = localTherapistReply(content, profile);
+          // Offline CBT coach handles reply seamlessly
         } finally {
           clearTimeout(timeoutId);
         }
       }
 
-      const botMsg: ChatMessage = { role: 'assistant', content: reply, createdAt: new Date().toISOString() };
+      const botMsg: ChatMessage = {
+        role: 'assistant',
+        content: replyText,
+        createdAt: new Date().toISOString()
+      };
       const botId = await db.chatMessages.add(botMsg);
       setMessages((prev) => [...prev, { ...botMsg, id: botId }]);
-      speak(reply);
+      if (offline.followUps.length > 0) setFollowUps(offline.followUps);
+      speak(replyText);
     } finally {
       setSending(false);
     }
   };
 
   return (
-    <div className="flex flex-col min-h-[calc(100dvh-120px)]">
-      <header className="pt-2 pb-3 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Calm Companion</h1>
-          <p className="text-xs text-[#5a7068] dark:text-[#9cb2a9]">Gentle CBT & motivational support</p>
+    <div className="flex flex-col min-h-[calc(100dvh-124px)]">
+      <header className="pt-2 pb-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0">
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back"
+              className="w-11 h-11 rounded-full surface-card flex items-center justify-center tap-scale shrink-0"
+            >
+              <ArrowLeft className="w-5 h-5 text-ink" />
+            </button>
+          )}
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold text-ink whitespace-nowrap">Companion</h1>
+            <p className="text-xs text-ink-2 truncate">Private CBT coach</p>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setVoiceOn((v) => !v)}
-          aria-label={voiceOn ? 'Mute voice replies' : 'Enable voice replies'}
-          className={`w-11 h-11 rounded-2xl flex items-center justify-center tap-scale ${
-            voiceOn ? 'bg-[#5a8272] text-white' : 'bg-white dark:bg-[#1c2623]'
-          }`}
-        >
-          {voiceOn ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {onOpenSos && (
+            <button
+              type="button"
+              onClick={onOpenSos}
+              aria-label="Open SOS breathing"
+              className="w-11 h-11 rounded-full surface-card flex items-center justify-center text-sage tap-scale"
+            >
+              <Wind className="w-4 h-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setVoiceOn((v) => !v)}
+            aria-label={voiceOn ? 'Mute voice replies' : 'Read replies aloud'}
+            className={`w-11 h-11 rounded-full flex items-center justify-center tap-scale ${
+              voiceOn ? 'btn-primary' : 'surface-card text-ink-2'
+            }`}
+          >
+            {voiceOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+          </button>
+          {messages.length > 0 && (
+            <button
+              type="button"
+              onClick={clearHistory}
+              aria-label="Clear chat"
+              className="w-11 h-11 rounded-full surface-card flex items-center justify-center text-ink-3 hover:text-clay tap-scale"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </header>
 
-      <div className="rounded-2xl bg-[#f1e8dc]/80 dark:bg-[#26231e] px-3.5 py-2.5 text-[11px] text-[#5e5242] dark:text-[#d1c5b4] leading-snug mb-3">
+      <div className="rounded-2xl surface-subtle border border-hairline px-3.5 py-2.5 text-[11px] text-ink-2 leading-snug mb-3">
         {en.disclaimer}
       </div>
 
       {showCrisis && (
-        <div className="rounded-2xl bg-rose-100 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 p-3.5 text-xs text-rose-900 dark:text-rose-100 mb-3 flex gap-2">
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-          <div>{en.crisisBanner}</div>
+        <div className="rounded-2xl bg-clay-soft border border-[var(--clay)]/30 p-3.5 text-xs text-[var(--clay-ink)] mb-3 flex gap-2.5">
+          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-clay" />
+          <div className="leading-relaxed">{en.crisisBanner}</div>
         </div>
       )}
 
-      {/* Quick-start chips */}
+      {/* Guided CBT Prompt Chips */}
       <div className="flex gap-2 overflow-x-auto pb-2 shrink-0">
-        {CHIPS.map((chip) => (
+        {followUps.map((chip) => (
           <button
             key={chip}
             type="button"
             onClick={() => sendMessage(chip)}
-            className="shrink-0 rounded-full bg-white dark:bg-[#1c2623] border border-[#6b9080]/30 px-3.5 py-2 text-xs font-bold tap-scale"
+            className="shrink-0 min-h-[38px] rounded-full surface-card px-3.5 py-1.5 text-xs font-semibold text-ink tap-scale"
           >
             {chip}
           </button>
         ))}
       </div>
 
-      {/* Chat history */}
-      <div className="flex-1 overflow-y-auto space-y-3 py-2 pr-1">
+      {/* Chat Messages */}
+      <div className="flex-1 overflow-y-auto space-y-3 py-2 pr-0.5">
         {messages.length === 0 && (
-          <div className="rounded-[28px] calm-gradient p-5 text-center space-y-3 border border-[#5d7666]/15 dark:border-white/10">
+          <div className="rounded-3xl surface-hero p-6 text-center space-y-3">
             <img
               src={`${import.meta.env.BASE_URL}illustrations/companion-tea.svg`}
-              alt="Hand-drawn ceramic teacup with chamomile steam"
-              className="w-36 h-24 mx-auto object-contain handdrawn-img"
+              alt="Warm teacup illustration"
+              className="w-32 h-20 mx-auto object-contain handdrawn-img"
             />
-            <p className="text-sm text-[#354740] dark:text-[#cfe0d9] leading-relaxed">
-              Hi {profile.name}. Whenever a craving, rough mood, or question comes up, I am here to listen without judgment. Tap a chip above or write whatever is on your mind.
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Hi {profile.name}. Tap a prompt above to surf a craving, play the tape forward, or unpack a tough trigger—works completely offline.
             </p>
           </div>
         )}
@@ -182,8 +257,8 @@ export function CompanionScreen({ profile }: Props) {
             <div
               className={`max-w-[85%] rounded-3xl px-4 py-3 text-sm leading-relaxed ${
                 m.role === 'user'
-                  ? 'bg-[#5a8272] text-white rounded-br-md'
-                  : 'bg-white dark:bg-[#1c2623] border border-black/5 dark:border-white/10 rounded-bl-md'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)] rounded-br-md'
+                  : 'surface-card text-ink rounded-bl-md'
               }`}
             >
               {m.content}
@@ -192,7 +267,7 @@ export function CompanionScreen({ profile }: Props) {
         ))}
         {sending && (
           <div className="flex justify-start">
-            <div className="rounded-3xl rounded-bl-md bg-white/80 dark:bg-[#1c2623] px-4 py-3 text-xs text-[#5a7068] dark:text-[#9cb2a9]">
+            <div className="rounded-3xl rounded-bl-md surface-card px-4 py-3 text-xs text-ink-2">
               Thinking...
             </div>
           </div>
@@ -200,28 +275,28 @@ export function CompanionScreen({ profile }: Props) {
         <div ref={bottomRef} />
       </div>
 
-      {/* Input */}
+      {/* Composer */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           sendMessage(input);
         }}
-        className="pt-2 flex gap-2 shrink-0"
+        className="pt-2.5 flex gap-2 shrink-0"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Share what you're feeling..."
-          className="flex-1 rounded-2xl bg-white dark:bg-[#1c2623] px-4 py-3 text-sm outline-none border border-black/5 dark:border-white/10 focus:ring-2 focus:ring-[#6b9080]"
+          placeholder="Tell me what's coming up..."
+          className="field-input flex-1 text-sm"
         />
         <button
           type="submit"
           disabled={sending || !input.trim()}
           aria-label="Send message"
-          className="w-12 rounded-2xl bg-[#5a8272] text-white flex items-center justify-center disabled:opacity-40 tap-scale"
+          className="w-12 min-h-[46px] rounded-2xl btn-primary flex items-center justify-center disabled:opacity-40 shrink-0"
         >
-          <Send className="w-5 h-5" />
+          <Send className="w-4 h-4" />
         </button>
       </form>
     </div>

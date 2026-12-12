@@ -1,14 +1,21 @@
 import { useState } from 'react';
 import { ArrowLeft, Lock, Mail } from 'lucide-react';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import type { UserProfile } from '../db';
+import {
+  isSupabaseConfigured,
+  pullProfileFromSupabase,
+  supabase,
+  syncAccountDataBidirectional
+} from '../lib/supabase';
 
 interface Props {
+  profile: UserProfile;
   onSuccess: () => void;
   onContinueOffline?: () => void;
   onBack?: () => void;
 }
 
-export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
+export function AuthScreen({ profile, onSuccess, onContinueOffline, onBack }: Props) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -22,7 +29,7 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
     setNotice('');
 
     if (!supabase) {
-      setError('Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env to enable cloud accounts.');
+      setError('Cloud sync is not configured in this build. You can continue offline on this device.');
       return;
     }
     if (password.length < 6) {
@@ -37,9 +44,10 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
         if (signUpErr) {
           setError(signUpErr.message);
         } else if (data.session) {
+          await syncAccountDataBidirectional(profile);
           onSuccess();
         } else {
-          setNotice('Account created. Check your email to confirm, then sign in.');
+          setNotice('Account created. Confirm the link in your email, then sign in.');
           setMode('login');
         }
       } else {
@@ -47,6 +55,10 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
         if (signInErr) {
           setError(signInErr.message);
         } else {
+          const pulled = await pullProfileFromSupabase(profile);
+          if (!pulled.restored) {
+            await syncAccountDataBidirectional(profile);
+          }
           onSuccess();
         }
       }
@@ -56,43 +68,45 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
   };
 
   return (
-    <div className="min-h-dvh calm-gradient flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
+    <div className="min-h-dvh flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
           aria-label="Back"
-          className="w-11 h-11 rounded-full organic-card flex items-center justify-center mb-4 tap-scale"
+          className="w-11 h-11 rounded-full surface-card flex items-center justify-center mb-4 tap-scale"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5 text-ink" />
         </button>
       )}
 
-      <div className="organic-card rounded-[32px] p-6 space-y-5">
+      <div className="surface-card rounded-[28px] p-6 space-y-5">
         <div className="text-center space-y-2">
           <img
             src={`${import.meta.env.BASE_URL}illustrations/welcome-botanical.svg`}
-            alt="Botanical illustration"
-            className="w-32 h-24 mx-auto object-contain handdrawn-img"
+            alt="Botanical sprout"
+            className="w-28 h-20 mx-auto object-contain handdrawn-img"
           />
-          <h1 className="text-3xl font-semibold">{mode === 'login' ? 'Welcome back' : 'Create account'}</h1>
-          <p className="text-xs text-[#5d7366] dark:text-[#9cb2a6]">
+          <h1 className="text-3xl font-semibold text-ink">
+            {mode === 'login' ? 'Welcome back' : 'Create account'}
+          </h1>
+          <p className="text-xs text-ink-2">
             {mode === 'login'
-              ? 'Sign in to sync your quit plan across devices.'
-              : 'Save your progress across devices.'}
+              ? 'Sign in to restore and sync your plan and iPhone widget.'
+              : 'Back up your quit plan and connect your iPhone widget.'}
           </p>
         </div>
 
         {/* Mode Switch */}
-        <div className="rounded-full bg-[#f0e9dc] dark:bg-[#141b16] p-1 grid grid-cols-2 text-xs font-semibold">
+        <div className="surface-subtle rounded-full p-1 grid grid-cols-2 text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError('');
             }}
-            className={`py-2.5 rounded-full transition-colors ${
-              mode === 'login' ? 'bg-[#446353] text-[#fdfaf4]' : 'text-[#5d7366] dark:text-[#9cb2a6]'
+            className={`min-h-[40px] rounded-full transition-colors tap-scale ${
+              mode === 'login' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-ink-2'
             }`}
           >
             Sign in
@@ -103,8 +117,8 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
               setMode('signup');
               setError('');
             }}
-            className={`py-2.5 rounded-full transition-colors ${
-              mode === 'signup' ? 'bg-[#446353] text-[#fdfaf4]' : 'text-[#5d7366] dark:text-[#9cb2a6]'
+            className={`min-h-[40px] rounded-full transition-colors tap-scale ${
+              mode === 'signup' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-ink-2'
             }`}
           >
             Sign up
@@ -112,50 +126,52 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
         </div>
 
         {!isSupabaseConfigured && (
-          <div className="rounded-2xl bg-[#f1e8dc] dark:bg-[#27221c] px-4 py-3 text-xs text-[#665643] dark:text-[#d8cab8]">
-            Cloud sync is not available right now. You can continue offline on this device.
+          <div className="rounded-2xl surface-subtle border border-hairline px-4 py-3 text-xs text-ink-2 leading-relaxed">
+            Cloud sync is not configured in this build. Everything still works offline on your device.
           </div>
         )}
 
         {error && (
-          <div className="rounded-2xl bg-rose-100 dark:bg-rose-950/60 px-4 py-3 text-xs text-rose-800 dark:text-rose-200">
+          <div className="rounded-2xl bg-clay-soft px-4 py-3 text-xs text-[var(--clay-ink)]">
             {error}
           </div>
         )}
         {notice && (
-          <div className="rounded-2xl bg-[#e3eee6] dark:bg-[#203227] px-4 py-3 text-xs text-[#365344] dark:text-[#b4d6c2]">
+          <div className="rounded-2xl bg-sage-soft px-4 py-3 text-xs text-sage">
             {notice}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          <label className="block">
-            <span className="text-xs font-semibold text-[#5d7366] dark:text-[#9cb2a6]">Email</span>
-            <div className="mt-1.5 relative flex items-center">
-              <Mail className="w-4 h-4 absolute left-3.5 text-[#7b8d82]" />
+          <label className="block space-y-1.5">
+            <span className="text-xs font-semibold text-ink-2">Email</span>
+            <div className="relative flex items-center">
+              <Mail className="w-4 h-4 absolute left-3.5 text-ink-3 pointer-events-none" />
               <input
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-2xl bg-[#f3ede2] dark:bg-[#141b16] pl-10 pr-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#446353]"
+                className="field-input pl-10 text-sm"
               />
             </div>
           </label>
 
-          <label className="block">
-            <span className="text-xs font-semibold text-[#5d7366] dark:text-[#9cb2a6]">Password</span>
-            <div className="mt-1.5 relative flex items-center">
-              <Lock className="w-4 h-4 absolute left-3.5 text-[#7b8d82]" />
+          <label className="block space-y-1.5">
+            <span className="text-xs font-semibold text-ink-2">Password</span>
+            <div className="relative flex items-center">
+              <Lock className="w-4 h-4 absolute left-3.5 text-ink-3 pointer-events-none" />
               <input
                 type="password"
                 required
                 minLength={6}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full rounded-2xl bg-[#f3ede2] dark:bg-[#141b16] pl-10 pr-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#446353]"
+                className="field-input pl-10 text-sm"
               />
             </div>
           </label>
@@ -163,9 +179,9 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-[#446353] hover:bg-[#3a5547] text-[#fdfaf4] font-semibold py-3.5 text-sm disabled:opacity-50 tap-scale"
+            className="w-full min-h-[48px] rounded-full btn-primary font-semibold text-sm disabled:opacity-50"
           >
-            {loading ? 'Please wait...' : mode === 'login' ? 'Sign in' : 'Create account'}
+            {loading ? 'Working...' : mode === 'login' ? 'Sign in' : 'Create account'}
           </button>
         </form>
 
@@ -173,7 +189,7 @@ export function AuthScreen({ onSuccess, onContinueOffline, onBack }: Props) {
           <button
             type="button"
             onClick={onContinueOffline}
-            className="w-full text-xs font-semibold text-[#667a6f] dark:text-[#98aba0] py-2 tap-scale"
+            className="w-full min-h-[40px] text-xs font-semibold text-ink-2 tap-scale"
           >
             Continue offline on this device
           </button>

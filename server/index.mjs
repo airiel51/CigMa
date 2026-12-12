@@ -210,7 +210,7 @@ const server = http.createServer(async (req, res) => {
       if (CRISIS_REGEX.test(message)) {
         return sendJson(req, res, 200, {
           reply:
-            'If you are feeling overwhelmed or thinking about harming yourself, please reach out right now: Call or text 988 (US/Canada), 111/116 123 (UK), or visit findahelpline.com.'
+            'If you are in distress or thinking about self-harm, please reach out right now: Befrienders KL 03-7627 2929 (Malaysia), Talian HEAL 15555, call or text 988 (US/Canada), 111 / 116 123 (UK), or visit findahelpline.com.'
         });
       }
       if (!OPENAI_API_KEY) {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CalendarCheck2, Home, TrendingUp, User } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
+import { toLocalDateKey } from './lib/dates';
 import { getQuitStage } from './lib/planGenerator';
 import { supabase } from './lib/supabase';
 import { createInitialTipState, getTimeOfDay, getTipById, pickNextTip } from './lib/tipEngine';
@@ -20,6 +21,7 @@ import { ProgressScreen } from './components/ProgressScreen';
 import { ProfileScreen } from './components/ProfileScreen';
 import { SosScreen } from './components/SosScreen';
 import { AuthScreen } from './components/AuthScreen';
+import { TipsVaultSheet } from './components/TipsVaultSheet';
 import { en } from './i18n/en';
 
 type Tab = 'home' | 'planner' | 'companion' | 'progress' | 'profile' | 'sos' | 'auth';
@@ -40,30 +42,48 @@ function resolveInitialTab(): Tab {
 
 export function App() {
   const [tab, setTab] = useState<Tab>(resolveInitialTab);
+  const [previousTab, setPreviousTab] = useState<Tab>('home');
   const [openSmokeLog, setOpenSmokeLog] = useState<boolean>(hasWidgetLogIntent);
+  const [tipsVaultOpen, setTipsVaultOpen] = useState(false);
   const [authUserId, setAuthUserId] = useState<string | null>(null);
   const lastSyncedSigRef = useRef<string>('');
-  const today = new Date().toISOString().slice(0, 10);
+
+  const today = toLocalDateKey();
   const profile = useLiveQuery(() => db.profile.get('me'), [], 'loading' as const);
   const todayLog = useLiveQuery(() => db.dailyLogs.get(today), [today]);
+  const allDailyLogs = useLiveQuery(() => db.dailyLogs.toArray(), [], []);
   const tipState = useLiveQuery(() => db.tipsState.get('state'), []);
 
-  // Apply light/dark theme
+  const navigateTo = useCallback(
+    (next: Tab) => {
+      if (next !== tab) {
+        setPreviousTab(tab);
+        setTab(next);
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    [tab]
+  );
+
+  // Apply light/dark theme + react to OS changes when theme === 'system'
   useEffect(() => {
     const theme = profile && profile !== 'loading' ? profile.theme : 'system';
     const root = document.documentElement;
-    const isDark =
-      theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    root.classList.toggle('dark', isDark);
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const apply = () => {
+      const isDark = theme === 'dark' || (theme === 'system' && mq.matches);
+      root.classList.toggle('dark', isDark);
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
   }, [profile]);
 
-  // Rotate Tip of the Moment on app open and whenever returning to foreground
+  // Rotate Tip of the Moment on app open and returning to foreground (never clobbers currency)
   const rotateTip = useCallback(async () => {
     const p = await db.profile.get('me');
     if (!p?.onboardingComplete) return;
-    if (p.currency === '$') {
-      await db.profile.update('me', { currency: 'RM' });
-    }
     const state = (await db.tipsState.get('state')) ?? createInitialTipState();
     const latestCheckin = await db.checkins.orderBy('createdAt').last();
     const { tip, nextShownIds } = pickNextTip({
@@ -84,10 +104,10 @@ export function App() {
 
   useEffect(() => {
     if (!onboardingDone) return;
-    rotateTip();
+    void rotateTip();
     const onVisibility = () => {
       if (document.visibilityState === 'visible') {
-        rotateTip();
+        void rotateTip();
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -130,21 +150,21 @@ export function App() {
     });
   }, [authUserId, onboardingDone, loadedProfile?.statsToken]);
 
-  // Auto-push widget snapshot whenever profile or today's smoke log changes
+  // Auto-push widget snapshot whenever profile or daily logs change
   useEffect(() => {
     if (!authUserId || !onboardingDone || !loadedProfile) return;
-    const snap = buildWidgetSnapshot(loadedProfile, todayLog);
+    const snap = buildWidgetSnapshot(loadedProfile, todayLog, new Date(), allDailyLogs);
     const sig = JSON.stringify({ token: loadedProfile.statsToken, ...snap });
     if (sig === lastSyncedSigRef.current) return;
     const timer = setTimeout(() => {
       lastSyncedSigRef.current = sig;
-      void syncWidgetSnapshot(loadedProfile, todayLog);
+      void syncWidgetSnapshot(loadedProfile, todayLog, new Date(), allDailyLogs);
     }, 250);
     return () => clearTimeout(timer);
-  }, [authUserId, onboardingDone, loadedProfile, todayLog]);
+  }, [authUserId, onboardingDone, loadedProfile, todayLog, allDailyLogs]);
 
   if (profile === 'loading') {
-    return <div className="min-h-dvh calm-gradient" />;
+    return <div className="min-h-dvh bg-[var(--bg-canvas)]" />;
   }
 
   if (!profile || !profile.onboardingComplete) {
@@ -174,69 +194,110 @@ export function App() {
   if (tab === 'auth') {
     return (
       <AuthScreen
+        profile={profile}
         onSuccess={() => setTab('profile')}
         onBack={() => setTab('profile')}
       />
     );
   }
 
-  const navItems: { id: Exclude<Tab, 'sos' | 'auth' | 'companion'>; label: string; Icon: typeof Home }[] = [
+  const navItems: { id: 'home' | 'planner' | 'progress' | 'profile'; label: string; Icon: typeof Home }[] = [
     { id: 'home', label: en.tabs.home, Icon: Home },
     { id: 'planner', label: en.tabs.planner, Icon: CalendarCheck2 },
     { id: 'progress', label: en.tabs.progress, Icon: TrendingUp },
     { id: 'profile', label: en.tabs.profile, Icon: User }
   ];
 
+  const hideBottomNav = tab === 'companion';
+
   return (
     <div className="min-h-dvh max-w-md mx-auto flex flex-col">
-      <main className="flex-1 px-5 pt-[calc(var(--safe-top)+12px)] pb-[calc(var(--safe-bottom)+104px)]">
+      <main
+        className={`flex-1 px-5 pt-[calc(var(--safe-top)+12px)] ${
+          hideBottomNav ? 'pb-[calc(var(--safe-bottom)+18px)]' : 'pb-[calc(var(--safe-bottom)+104px)]'
+        }`}
+      >
         {tab === 'home' && (
           <HomeScreen
             profile={profile}
             currentTip={currentTip}
             isFavorite={favoriteIds.includes(currentTip.id)}
             isSaved={savedIds.includes(currentTip.id)}
+            savedCount={savedIds.length}
             onToggleFavorite={toggleFavorite}
             onToggleSaved={toggleSaved}
-            onOpenSos={() => setTab('sos')}
-            onOpenPlanner={() => setTab('planner')}
+            onNextTip={() => void rotateTip()}
+            onOpenTipsVault={() => setTipsVaultOpen(true)}
+            onOpenSos={() => navigateTo('sos')}
+            onOpenCompanion={() => navigateTo('companion')}
+            onOpenPlanner={() => navigateTo('planner')}
             autoOpenSmokeLog={openSmokeLog}
             onConsumedAutoOpenSmokeLog={consumeSmokeLogIntent}
           />
         )}
         {tab === 'planner' && <PlannerScreen profile={profile} />}
-        {tab === 'companion' && <CompanionScreen profile={profile} />}
+        {tab === 'companion' && (
+          <CompanionScreen
+            profile={profile}
+            onBack={() => setTab(previousTab === 'sos' ? 'sos' : 'home')}
+            onOpenSos={() => navigateTo('sos')}
+          />
+        )}
         {tab === 'progress' && <ProgressScreen profile={profile} />}
-        {tab === 'profile' && <ProfileScreen profile={profile} onOpenAuth={() => setTab('auth')} />}
-        {tab === 'sos' && <SosScreen profile={profile} onClose={() => setTab('home')} />}
+        {tab === 'profile' && (
+          <ProfileScreen
+            profile={profile}
+            savedTipCount={savedIds.length}
+            onOpenTipsVault={() => setTipsVaultOpen(true)}
+            onOpenAuth={() => navigateTo('auth')}
+          />
+        )}
+        {tab === 'sos' && (
+          <SosScreen
+            profile={profile}
+            onClose={() => setTab('home')}
+            onOpenCompanion={() => navigateTo('companion')}
+          />
+        )}
       </main>
 
-      {/* Floating Organic Bottom Tab Bar with smooth backdrop fade */}
-      <nav
-        aria-label="Primary navigation"
-        className="fixed bottom-0 left-0 right-0 px-4 pb-[calc(var(--safe-bottom)+12px)] pt-6 z-40 pointer-events-none bg-gradient-to-t from-[#f7f3eb] via-[#f7f3eb]/90 to-transparent dark:from-[#131915] dark:via-[#131915]/90"
-      >
-        <div className="max-w-md mx-auto organic-card rounded-full grid grid-cols-4 p-1.5 shadow-lg pointer-events-auto">
-          {navItems.map(({ id, label, Icon }) => {
-            const active = tab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setTab(id)}
-                className={`flex flex-col items-center justify-center gap-0.5 py-2 rounded-full text-[10px] font-semibold transition-colors tap-scale ${
-                  active
-                    ? 'bg-[#446353] text-[#fdfaf4]'
-                    : 'text-[#6c7d73] dark:text-[#96a99e]'
-                }`}
-              >
-                <Icon className="w-4 h-4" strokeWidth={active ? 2.2 : 1.8} />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+      {/* Floating Botanical Bottom Tab Bar */}
+      {!hideBottomNav && (
+        <nav
+          aria-label="Primary navigation"
+          className="fixed bottom-0 left-0 right-0 px-4 pb-[calc(var(--safe-bottom)+12px)] pt-5 z-40 pointer-events-none bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/92 to-transparent"
+        >
+          <div className="max-w-md mx-auto surface-card rounded-full grid grid-cols-4 p-1.5 pointer-events-auto">
+            {navItems.map(({ id, label, Icon }) => {
+              const active = tab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => navigateTo(id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`min-h-[46px] flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-[11px] font-semibold transition-colors tap-scale ${
+                    active ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-ink-2'
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.2 : 1.8} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+
+      {/* Searchable Tips Vault Sheet */}
+      <TipsVaultSheet
+        open={tipsVaultOpen}
+        onClose={() => setTipsVaultOpen(false)}
+        favoriteIds={favoriteIds}
+        savedIds={savedIds}
+        onToggleFavorite={toggleFavorite}
+        onToggleSaved={toggleSaved}
+      />
     </div>
   );
 }

@@ -23,9 +23,10 @@ export default defineConfig({
       manifest: {
         name: 'CigMa — Calm Quit-Smoking Companion',
         short_name: 'CigMa',
-        description: 'A gentle, non-judgmental quit-smoking companion with a calm therapist, daily planner, and progress tracker.',
-        theme_color: '#6b9080',
-        background_color: '#f6f4ef',
+        description:
+          'A calm, zero-guilt quit-smoking companion with a daily taper plan, SOS breathing, CBT coach, and body recovery tracker.',
+        theme_color: '#3b5d4c',
+        background_color: '#f6f1e7',
         display: 'standalone',
         orientation: 'portrait',
         start_url: './',
@@ -35,8 +36,18 @@ export default defineConfig({
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
         ],
         shortcuts: [
-          { name: 'SOS Craving Mode', short_name: 'SOS', url: '/sos.html', icons: [{ src: '/icons/sos-icon.svg', sizes: '192x192', type: 'image/svg+xml' }] },
-          { name: 'Daily Planner', short_name: 'Planner', url: '/planner.html', icons: [{ src: '/icons/planner-icon.svg', sizes: '192x192', type: 'image/svg+xml' }] }
+          {
+            name: 'SOS Craving Relief',
+            short_name: 'SOS',
+            url: './sos.html',
+            icons: [{ src: './icons/sos-icon.svg', sizes: '192x192', type: 'image/svg+xml' }]
+          },
+          {
+            name: 'Daily Planner',
+            short_name: 'Planner',
+            url: './planner.html',
+            icons: [{ src: './icons/planner-icon.svg', sizes: '192x192', type: 'image/svg+xml' }]
+          }
         ]
       },
       workbox: {
@@ -61,6 +72,13 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         sos: resolve(__dirname, 'sos.html'),
         planner: resolve(__dirname, 'planner.html')
+      },
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-data': ['dexie', 'dexie-react-hooks', '@supabase/supabase-js'],
+          'vendor-icons': ['lucide-react']
+        }
       }
     }
   },

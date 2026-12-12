@@ -141,3 +141,34 @@ grant select, insert, update, delete on public.widget_snapshots to authenticated
 
 -- Enable Realtime broadcasts for account-wide widget snapshot sync
 alter publication supabase_realtime add table public.widget_snapshots;
+
+-- Optional additive table for multi-device daily smoke log history sync
+create table if not exists public.daily_logs (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  log_date text not null check (log_date ~ '^\d{4}-\d{2}-\d{2}$'),
+  smoked boolean not null default false,
+  count integer not null default 0 check (count between 0 and 200),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, log_date)
+);
+
+alter table public.daily_logs enable row level security;
+
+create policy "Users select own daily logs" on public.daily_logs
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "Users insert own daily logs" on public.daily_logs
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users update own daily logs" on public.daily_logs
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users delete own daily logs" on public.daily_logs
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+grant select, insert, update, delete on public.daily_logs to authenticated;

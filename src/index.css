@@ -8,41 +8,118 @@
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+    /* Refined Botanical Journal — Light Palette */
+    --bg-canvas: #f6f1e7;
+    --bg-surface: #fcfaf5;
+    --bg-subtle: #ede6d8;
+    --ink-primary: #1e2923;
+    --ink-secondary: #53635a;
+    --ink-muted: #76877d;
+    --accent: #3b5d4c;
+    --accent-hover: #2f4c3d;
+    --accent-text: #325242;
+    --accent-ink: #fcfaf5;
+    --accent-soft: #e6efe9;
+    --clay: #b86144;
+    --clay-soft: #f6e8e2;
+    --clay-ink: #7d3e29;
+    --border-hairline: rgba(30, 41, 35, 0.1);
+    --shadow-card: 0 1px 2px rgba(30, 41, 35, 0.04), 0 8px 24px -16px rgba(30, 41, 35, 0.14);
+
+    /* Motion Curves */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .dark {
+    /* Refined Botanical Journal — Dark Palette */
+    --bg-canvas: #121814;
+    --bg-surface: #1a231d;
+    --bg-subtle: #141c17;
+    --ink-primary: #f1ede4;
+    --ink-secondary: #aab9b0;
+    --ink-muted: #7c8f85;
+    --accent: #4c7862;
+    --accent-hover: #598a71;
+    --accent-text: #8fc1a7;
+    --accent-ink: #fcfaf5;
+    --accent-soft: #203128;
+    --clay: #d98365;
+    --clay-soft: #2e201b;
+    --clay-ink: #f0b19b;
+    --border-hairline: rgba(241, 237, 228, 0.09);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -16px rgba(0, 0, 0, 0.55);
   }
 
   html,
   body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
+    min-height: 100%;
+  }
+
+  body {
     background-image:
-      radial-gradient(at 10% 0%, rgba(168, 195, 178, 0.22) 0px, transparent 52%),
-      radial-gradient(at 92% 14%, rgba(227, 191, 165, 0.2) 0px, transparent 48%),
-      radial-gradient(at 50% 100%, rgba(195, 184, 212, 0.16) 0px, transparent 55%);
+      radial-gradient(at 8% 0%, rgba(124, 164, 141, 0.14) 0px, transparent 48%),
+      radial-gradient(at 92% 8%, rgba(184, 97, 68, 0.07) 0px, transparent 42%);
     background-attachment: fixed;
   }
 
   .dark body {
     background-image:
-      radial-gradient(at 12% 0%, rgba(74, 107, 88, 0.22) 0px, transparent 50%),
-      radial-gradient(at 90% 15%, rgba(138, 96, 76, 0.14) 0px, transparent 48%);
+      radial-gradient(at 10% 0%, rgba(76, 120, 98, 0.16) 0px, transparent 48%),
+      radial-gradient(at 92% 10%, rgba(184, 97, 68, 0.08) 0px, transparent 40%);
   }
 
   h1,
   h2,
   .font-display {
     font-family: var(--font-serif);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
   }
 
   button,
   [role="button"],
   a {
-    min-height: 44px;
     touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Fix iOS Safari date/time input width overflow */
+  input[type="date"],
+  input[type="time"] {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Fix iOS/Chrome dark-mode bright yellow autofill glare */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-subtle) inset !important;
+    -webkit-text-fill-color: var(--ink-primary) !important;
+    caret-color: var(--ink-primary);
+    transition: background-color 9999s ease-in-out 0s;
   }
 
   * {
@@ -56,50 +133,151 @@
   }
 }
 
-.tap-scale {
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease, background-color 180ms ease;
+/* Unified Surface & Control Grammar (Locked Radii: 24px card, 16px input/inner, full pills) */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
 }
-.tap-scale:active {
+
+.surface-hero {
+  background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-surface) 72%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+}
+
+.field-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 16px;
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.field-input::placeholder {
+  color: var(--ink-muted);
+}
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 93, 76, 0.16);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+}
+.btn-primary:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-.organic-card {
-  background: rgba(253, 250, 244, 0.86);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(93, 118, 102, 0.13);
-  box-shadow: 0 8px 28px -14px rgba(45, 62, 51, 0.12);
+.btn-secondary {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
 }
-.dark .organic-card {
-  background: rgba(26, 35, 29, 0.86);
-  border: 1px solid rgba(173, 198, 181, 0.11);
-  box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.5);
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-.calm-gradient {
-  background: linear-gradient(140deg, #e5eee6 0%, #f2ece1 58%, #efe5dc 100%);
+.btn-clay {
+  background-color: var(--clay);
+  color: #fcfaf5;
+  transition: transform 140ms var(--ease-out), opacity 160ms ease;
 }
-.dark .calm-gradient {
-  background: linear-gradient(140deg, #1b2820 0%, #212923 58%, #28231e 100%);
+.btn-clay:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-.lavender-gradient {
-  background: linear-gradient(140deg, #eae4f1 0%, #e4eee8 100%);
+.tap-scale {
+  transition: transform 140ms var(--ease-out), opacity 140ms ease, background-color 160ms ease;
 }
-.dark .lavender-gradient {
-  background: linear-gradient(140deg, #272230 0%, #1c2924 100%);
+.tap-scale:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.text-ink {
+  color: var(--ink-primary);
+}
+.text-ink-2 {
+  color: var(--ink-secondary);
+}
+.text-ink-3 {
+  color: var(--ink-muted);
+}
+.text-sage {
+  color: var(--accent-text);
+}
+.text-clay {
+  color: var(--clay);
+}
+.bg-sage-soft {
+  background-color: var(--accent-soft);
+}
+.bg-clay-soft {
+  background-color: var(--clay-soft);
+}
+.border-hairline {
+  border-color: var(--border-hairline);
 }
 
 .handdrawn-img {
-  opacity: 0.96;
+  opacity: 0.94;
 }
 .dark .handdrawn-img {
-  opacity: 0.9;
+  opacity: 0.86;
+}
+
+/* Sheet & modal entrances — transform & opacity only */
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet {
+  animation: sheetSlideUp 260ms var(--ease-drawer) both;
+}
+.animate-backdrop {
+  animation: backdropFade 200ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-sheet {
+    animation: backdropFade 160ms ease both;
+  }
+  .tap-scale:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-clay:active {
+    transform: none;
   }
 }

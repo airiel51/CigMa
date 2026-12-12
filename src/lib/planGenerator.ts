@@ -1,14 +1,9 @@
 import type { PlanPhase, PlannerTask, QuitApproach, QuitStage, TriggerType } from '../db';
-
-function addDays(base: Date, days: number): string {
-  const d = new Date(base);
-  d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
-}
+import { addLocalDays, diffLocalDays, isoToLocalDateKey, toLocalDateKey } from './dates';
 
 /**
- * Generates a strict weekly halving taper plan from today until quitDateIso.
- * Week 1 = floor(baseline / 2), Week 2 = floor(week1 / 2), and so on until 0 on Quit Day.
+ * Generates phase milestones from startDate until quitDateIso and beyond.
+ * Uses local calendar dates so users in non-UTC timezones stay aligned at midnight.
  */
 export function generateQuitPlan(
   quitDateIso: string,
@@ -16,12 +11,22 @@ export function generateQuitPlan(
   cigsPerDay: number,
   startDate = new Date()
 ): PlanPhase[] {
-  const start = new Date(startDate.toISOString().slice(0, 10) + 'T00:00:00');
-  const quit = new Date(quitDateIso.slice(0, 10) + 'T00:00:00');
-  const totalDays = Math.max(0, Math.round((quit.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
+  const startKey = toLocalDateKey(startDate);
+  const quitKey = isoToLocalDateKey(quitDateIso);
+  const totalDays = Math.max(0, diffLocalDays(startKey, quitKey));
   const phases: PlanPhase[] = [];
 
-  if (approach !== 'cold_turkey' && totalDays >= 2) {
+  if (approach === 'cold_turkey' && totalDays >= 1) {
+    phases.push({
+      stage: 'prepare',
+      title: 'Prep Window',
+      startDate: startKey,
+      endDate: addLocalDays(quitKey, -1),
+      dailyCigaretteLimit: Math.max(1, Math.round(cigsPerDay)),
+      focus: 'Notice your trigger windows, stock mints or gum, and clear lighters the night before Quit Day.',
+      notes: ''
+    });
+  } else if (approach !== 'cold_turkey' && totalDays >= 2) {
     const weeks = Math.max(1, Math.ceil(totalDays / 7));
     let limit = Math.max(1, Math.floor(cigsPerDay / 2));
 
@@ -40,8 +45,8 @@ export function generateQuitPlan(
       phases.push({
         stage: 'prepare',
         title: `Week ${w + 1} · Max ${limit}/day`,
-        startDate: addDays(start, startOffset),
-        endDate: addDays(start, endOffset),
+        startDate: addLocalDays(startKey, startOffset),
+        endDate: addLocalDays(startKey, endOffset),
         dailyCigaretteLimit: limit,
         focus,
         notes: ''
@@ -52,22 +57,22 @@ export function generateQuitPlan(
     }
   }
 
-  // Quit Day & Smoke-Free Phases (strict 0/day)
+  // Quit Day & Smoke-Free Phases (0/day)
   phases.push(
     {
       stage: 'quit_day',
       title: 'Quit Day · 0/day',
-      startDate: addDays(quit, 0),
-      endDate: addDays(quit, 0),
+      startDate: quitKey,
+      endDate: quitKey,
       dailyCigaretteLimit: 0,
-      focus: 'Zero cigarettes today. Use the 10-minute delay timer and 4-7-8 breathing whenever an urge hits.',
+      focus: 'Zero cigarettes today. Use the 10-minute delay timer and slow breathing whenever an urge hits.',
       notes: ''
     },
     {
       stage: 'first_week',
       title: 'First Smoke-Free Week',
-      startDate: addDays(quit, 1),
-      endDate: addDays(quit, 7),
+      startDate: addLocalDays(quitKey, 1),
+      endDate: addLocalDays(quitKey, 7),
       dailyCigaretteLimit: 0,
       focus: 'Nicotine clears in 72 hours. Stick to your trigger replacements and log every clean day.',
       notes: ''
@@ -75,19 +80,19 @@ export function generateQuitPlan(
     {
       stage: 'first_month',
       title: 'First Month Free',
-      startDate: addDays(quit, 8),
-      endDate: addDays(quit, 30),
+      startDate: addLocalDays(quitKey, 8),
+      endDate: addLocalDays(quitKey, 30),
       dailyCigaretteLimit: 0,
-      focus: 'Keep daily routines anchored. Guard against "just one" urges during stress or social events.',
+      focus: 'Keep daily routines anchored. Watch out for "just one" thoughts during stress or social nights.',
       notes: ''
     },
     {
       stage: 'staying_free',
       title: 'Staying Free',
-      startDate: addDays(quit, 31),
-      endDate: addDays(quit, 365),
+      startDate: addLocalDays(quitKey, 31),
+      endDate: addLocalDays(quitKey, 365),
       dailyCigaretteLimit: 0,
-      focus: 'Maintain zero cigarettes and track your long-term health and RM savings.',
+      focus: 'Protect your clean streak and put the money you saved toward something concrete.',
       notes: ''
     }
   );
@@ -95,7 +100,7 @@ export function generateQuitPlan(
   return phases;
 }
 
-export function getTodayPhase(phases: PlanPhase[], todayStr = new Date().toISOString().slice(0, 10)): PlanPhase | null {
+export function getTodayPhase(phases: PlanPhase[], todayStr = toLocalDateKey()): PlanPhase | null {
   if (!phases.length) return null;
   const match = phases.find((p) => todayStr >= p.startDate && todayStr <= p.endDate);
   if (match) return match;
@@ -111,35 +116,38 @@ export interface DailyCutdownDay {
   cutFromYesterday: number;
   isQuitDay: boolean;
   isToday: boolean;
+  isCustom: boolean;
 }
 
 /**
- * Generates a day-by-day linear cutdown schedule from startDate to quitDateIso (0 on Quit Day).
+ * Generates a day-by-day allowance schedule from startDate to quitDateIso (0 on Quit Day).
+ * Respects approach: cold_turkey holds prep baseline until 0 on Quit Day; gradual/undecided tapers linearly.
  */
 export function generateDailyCutdownPlan(
   quitDateIso: string,
   cigsPerDay: number,
   startDate = new Date(),
-  customLimits?: Record<string, number>
+  customLimits?: Record<string, number>,
+  approach: QuitApproach = 'gradual'
 ): DailyCutdownDay[] {
   const baseline = Math.max(0, Math.round(cigsPerDay));
-  const todayStr = startDate.toISOString().slice(0, 10);
-  const start = new Date(todayStr + 'T00:00:00Z');
-  const quitStr = quitDateIso.slice(0, 10);
-  const quit = new Date(quitStr + 'T00:00:00Z');
-  const totalDays = Math.max(0, Math.round((quit.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
+  const todayKey = toLocalDateKey(startDate);
+  const quitKey = isoToLocalDateKey(quitDateIso);
+  const totalDays = Math.max(0, diffLocalDays(todayKey, quitKey));
 
   if (totalDays === 0) {
-    const limit = customLimits?.[quitStr] ?? 0;
+    const isCustom = customLimits?.[quitKey] !== undefined;
+    const limit = isCustom ? Math.max(0, Math.round(customLimits![quitKey])) : 0;
     return [
       {
         dayNumber: 1,
-        date: quitStr,
+        date: quitKey,
         limit,
         cutFromBaseline: Math.max(0, baseline - limit),
         cutFromYesterday: Math.max(0, baseline - limit),
         isQuitDay: true,
-        isToday: quitStr === todayStr
+        isToday: quitKey === todayKey,
+        isCustom
       }
     ];
   }
@@ -147,13 +155,17 @@ export function generateDailyCutdownPlan(
   const days: DailyCutdownDay[] = [];
   let prevLimit = baseline;
   for (let d = 0; d <= totalDays; d++) {
-    const dt = new Date(start);
-    dt.setUTCDate(dt.getUTCDate() + d);
-    const date = dt.toISOString().slice(0, 10);
+    const date = addLocalDays(todayKey, d);
     const isQuitDay = d === totalDays;
-    const defaultLimit = isQuitDay ? 0 : Math.max(0, Math.round((baseline * (totalDays - d)) / totalDays));
-    const limit = customLimits?.[date] !== undefined ? Math.max(0, Math.round(customLimits[date])) : defaultLimit;
+    const defaultLimit = isQuitDay
+      ? 0
+      : approach === 'cold_turkey'
+        ? baseline
+        : Math.max(0, Math.round((baseline * (totalDays - d)) / totalDays));
+    const isCustom = customLimits?.[date] !== undefined;
+    const limit = isCustom ? Math.max(0, Math.round(customLimits![date])) : defaultLimit;
     const cutFromYesterday = Math.max(0, prevLimit - limit);
+
     days.push({
       dayNumber: d + 1,
       date,
@@ -161,14 +173,18 @@ export function generateDailyCutdownPlan(
       cutFromBaseline: Math.max(0, baseline - limit),
       cutFromYesterday,
       isQuitDay,
-      isToday: date === todayStr
+      isToday: date === todayKey,
+      isCustom
     });
     prevLimit = limit;
   }
   return days;
 }
 
-export const TRIGGER_SUGGESTIONS: Record<TriggerType, { timeSlot: PlannerTask['timeSlot']; timeLabel: string; title: string }> = {
+export const TRIGGER_SUGGESTIONS: Record<
+  TriggerType,
+  { timeSlot: PlannerTask['timeSlot']; timeLabel: string; title: string }
+> = {
   coffee: { timeSlot: 'morning', timeLabel: '08:00', title: '5-minute walk or stretch after coffee' },
   stress: { timeSlot: 'midday', timeLabel: '12:30', title: '3 slow box-breathing rounds when tension rises' },
   after_meals: { timeSlot: 'midday', timeLabel: '13:30', title: 'Brush teeth or chew mint gum right after eating' },
@@ -190,7 +206,10 @@ export function generateDailyTasks(dateStr: string, triggers: TriggerType[]): Pl
   ];
 
   let order = 1;
-  for (const tr of triggers) {
+  const sortedTriggers = [...triggers].sort((a, b) =>
+    TRIGGER_SUGGESTIONS[a].timeLabel.localeCompare(TRIGGER_SUGGESTIONS[b].timeLabel)
+  );
+  for (const tr of sortedTriggers) {
     const sug = TRIGGER_SUGGESTIONS[tr];
     tasks.push({
       date: dateStr,
@@ -207,7 +226,7 @@ export function generateDailyTasks(dateStr: string, triggers: TriggerType[]): Pl
     date: dateStr,
     timeSlot: 'evening',
     timeLabel: '21:30',
-    title: 'Record today’s cigarette count before midnight',
+    title: 'Log today’s cigarette count before midnight',
     completed: false,
     order: order++
   });

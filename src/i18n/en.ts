@@ -1,6 +1,6 @@
 ﻿export const en = {
   appName: 'CigMa',
-  tagline: 'Take a deep breath. One gentle step at a time.',
+  tagline: 'A calm plan for today, and help when a craving hits.',
   tabs: {
     home: 'Home',
     planner: 'Planner',
@@ -22,9 +22,9 @@
     alcohol: 'With a drink'
   },
   disclaimer:
-    'CigMa is a supportive wellness companion, not a medical professional. For nicotine replacement therapy (NRT) or prescription support, please talk with a doctor or pharmacist.',
+    'CigMa is a self-help companion, not medical advice. Talk to a doctor or pharmacist before starting nicotine replacement or prescription options.',
   crisisBanner:
-    'If you are feeling overwhelmed or thinking about harming yourself, please reach out for free, confidential support right now: Call or text 988 (US/Canada), 111/116 123 (UK), or visit findahelpline.com for your local helpline.'
+    'If you are in distress or thinking about self-harm, reach out now for free, confidential support: Befrienders KL 03-7627 2929 (Malaysia), Talian HEAL 15555, call or text 988 (US/Canada), 111 / 116 123 (UK), or findahelpline.com.'
 } as const;
 
 export function t<K extends keyof typeof en>(key: K): (typeof en)[K] {
